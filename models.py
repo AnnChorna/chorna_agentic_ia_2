@@ -1,0 +1,217 @@
+import operator
+import re
+from datetime import datetime
+from typing import Self, Literal, TypedDict, Annotated
+
+from langchain_core.messages import BaseMessage
+from langgraph.graph import add_messages
+from pydantic import BaseModel, Field, model_validator, field_validator
+
+
+class SearchRequest(BaseModel):
+    """Модель для пошуку за списком запитів."""
+
+    queries: list[str] = Field(description="Список запитів для пошуку")
+
+    @model_validator(mode="after")
+    def validate_queries(self) -> Self:
+        if not self.queries:
+            raise ValueError("queries не можу бути порожнім")
+
+        if len(self.queries) > 10:
+            raise ValueError("заборонено більше 10 запитів за виклик")
+
+        return self
+
+
+LogLevel = Literal["TRACE", "DEBUG", "INFO", "WARN", "ERROR", "FATAL"]
+LOG_PATTERN = re.compile(
+    r"^(?P<timestamp>\S+)\s+"
+    r"(?P<level>TRACE|DEBUG|INFO|WARN|ERROR|FATAL)\s+"
+    r"\[(?P<service_name>[^\]]+)\]\s+"
+    r"\[(?P<component_name>[^\]]+)\]\s+"
+    r"(?P<message>.*)$"
+)
+
+
+class ServiceLog(BaseModel):
+    """Системний лог."""
+
+    timestamp: datetime | None = Field(
+        default=None, description="Дата та час запису логу"
+    )
+    service_name: str | None = Field(default=None, description="Назва сервісу")
+    component_name: str | None = Field(
+        default=None, description="Назва компонента сервісу"
+    )
+    level: LogLevel | None = Field(default=None, description="Рівень логування")
+    message: str | None = Field(default=None, description="Текст повідомлення логу")
+
+
+class ServiceLogRequest(BaseModel):
+    """Запит з фільтрами на отримання логів з файлу."""
+
+    path: str = Field(description="Шлях до файлу")
+    timestampGte: datetime = Field(
+        default=None, description="Дата та час початку запису логів"
+    )
+    timestampLte: datetime = Field(
+        default=None, description="Дата та час закінчення запису логів"
+    )
+    search: str = Field(default=None, description="Текст пошуку по записам")
+    serviceNameIn: list[str] | None = Field(
+        default=None, description="Список імен сервісів"
+    )
+    levelIn: list[LogLevel] | None = Field(
+        default=None, description="Список рівнів логування"
+    )
+
+    @model_validator(mode="after")
+    def validate_timestamps(self) -> Self:
+        if self.timestampGte and self.timestampLte:
+            if self.timestampGte > self.timestampLte:
+                raise ValueError("timestampGte має бути раніше за timestampLte")
+        return self
+
+
+class GenerateReportRequest(BaseModel):
+    """Модель для генерації звіту по інциденту."""
+
+    path: str = Field(description="Шлях до файлу для збереження звіту")
+    content: str = Field(description="Текст звіту, що має бути збережено до файлу")
+
+    @model_validator(mode="after")
+    def validate_content(self) -> Self:
+        if not self.content or len(self.content.strip()) == 0:
+            raise ValueError("content не може бути пустим")
+
+        return self
+
+
+class FileTreeRequest(BaseModel):
+    """Модель для отримання ієрархічної структури файлів та директорій."""
+
+    path: str = Field(default=None, description="Шлях до директорії")
+    prefix: str = Field(default="", description="Префікс для відображення дерева")
+
+
+ExecutionMode = Literal["react", "plan"]
+
+
+class RoutingDecision(BaseModel):
+    mode: ExecutionMode = Field(description="Стратегія виконання завдання")
+    reason: str = Field(description="Коротке обґрунтування вибору стратегії")
+
+
+ToolName = Literal[
+    "parallel_search",
+    "get_file_tree",
+    "get_service_logs",
+    "generate_incident_report",
+    "search_knowledge",
+]
+
+
+class PlanStep(BaseModel):
+    step: int = Field(description="Порядковий номер кроку")
+    action: str = Field(description="Дія, яку має виконати агент")
+    tool: ToolName | None = Field(
+        default=None, description="Інструмент для виконання дії"
+    )
+    tool_args: dict = Field(default_factory=dict)
+    expected_result: str = Field(description="Очікуваний результат виконання кроку")
+
+
+class AgentPlan(BaseModel):
+    goal: str = Field(description="Мета виконання завдання")
+    steps: list[PlanStep] = Field(
+        description="Послідовний план дій агента", min_length=1
+    )
+
+
+class StepResult(BaseModel):
+    step: PlanStep = Field(description="Крок плану виконання")
+    result: str = Field(description="Результат виконання кроку")
+    success: bool = True
+
+
+class ReplanDecision(BaseModel):
+    decision: Literal["continue", "replan", "finish"]
+
+    reason: str = Field(description="Обґрунтування рішення")
+
+    plan: AgentPlan | None = None
+
+    answer: AgentAnswer | None = None
+
+    @model_validator(mode="after")
+    def validate_result(self) -> Self:
+        match self.decision:
+            case "continue":
+                if self.plan is not None or self.answer is not None:
+                    raise ValueError("Continue requires no plan or answer")
+
+            case "replan":
+                if self.plan is None or self.answer is not None:
+                    raise ValueError("Replan requires an updated plan")
+
+            case "finish":
+                if self.answer is None or self.plan is not None:
+                    raise ValueError("Finish requires a final answer")
+
+        return self
+
+
+class AgentState(TypedDict):
+    messages: Annotated[list[BaseMessage], add_messages]
+
+    routing: RoutingDecision | None
+
+    initial_plan: AgentPlan | None
+    plan: AgentPlan | None
+
+    completed_steps: Annotated[list[StepResult], operator.add]
+
+    answer: dict | None
+
+    step_count: int
+    max_steps: int
+    replan_count: int
+
+    status: str
+    stop_reason: str | None
+
+
+class AgentAnswer(BaseModel):
+    answer: str = Field(description="Відповідь користувачу")
+    confidence: float = Field(
+        description="Рівень впевненості агента у відповіді від 0 до 1", ge=0.0, le=1.0
+    )
+    sources: list[str] = Field(
+        default_factory=list,
+        description="Джерела інформації, використані для формування відповіді",
+    )
+
+
+class DocumentationSearchRequest(BaseModel):
+    """Запит для пошуку даних у документації."""
+
+    query: str = Field(
+        min_length=1,
+        description="Текст семантичного пошуку",
+    )
+
+    k: int = Field(
+        default=5,
+        ge=1,
+        le=10,
+        description="Кількість релевантних фрагментів",
+    )
+
+    @field_validator("query")
+    @classmethod
+    def validate_query(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Query cannot be empty")
+
+        return value.strip()

@@ -1,0 +1,1250 @@
+2026-11-24T00:00:00.000Z INFO [api-service] [OrderResource] Request accepted status=202
+2026-11-24T00:01:09.174Z INFO [notification-service] [DeliveryService] Cache hit key=order:1
+2026-11-24T00:02:18.349Z WARN [api-service] [RequestFilter] Queue depth above baseline
+2026-11-24T00:03:27.523Z DEBUG [auth-service] [KeycloakClient] Cache hit key=order:3
+2026-11-24T00:04:36.698Z INFO [payment-service] [PaymentResource] Health check passed
+2026-11-24T00:05:45.872Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=64
+2026-11-24T00:06:55.047Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=117
+2026-11-24T00:08:04.221Z INFO [auth-service] [SessionService] Request completed status=200 durationMs=65
+2026-11-24T00:09:13.396Z INFO [report-service] [ReportScheduler] Cache hit key=order:8
+2026-11-24T00:10:22.570Z INFO [notification-service] [NotificationConsumer] Database query completed durationMs=62
+2026-11-24T00:11:31.745Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T00:12:40.919Z WARN [payment-service] [PaymentResource] Queue depth above baseline
+2026-11-24T00:13:50.094Z INFO [payment-service] [PaymentGateway] Processed event successfully
+2026-11-24T00:14:59.269Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=91
+2026-11-24T00:16:08.443Z INFO [report-service] [ExportService] Request completed status=204 durationMs=84
+2026-11-24T00:17:17.618Z INFO [report-service] [ReportRepository] Database query completed durationMs=99
+2026-11-24T00:18:26.792Z INFO [notification-service] [DeliveryService] Cache hit key=order:16
+2026-11-24T00:19:35.967Z DEBUG [report-service] [ReportScheduler] Request completed status=200 durationMs=146
+2026-11-24T00:20:45.141Z INFO [inventory-service] [StockRepository] Processed event successfully
+2026-11-24T00:21:54.316Z INFO [notification-service] [RetryScheduler] Health check passed
+2026-11-24T00:23:03.490Z INFO [inventory-service] [StockRepository] Cache hit key=order:20
+2026-11-24T00:24:12.665Z INFO [payment-service] [PaymentGateway] Request completed status=200 durationMs=226
+2026-11-24T00:25:21.839Z DEBUG [api-service] [OrderResource] Request completed status=204 durationMs=58
+2026-11-24T00:26:31.014Z DEBUG [inventory-service] [StockResource] Request accepted status=202
+2026-11-24T00:27:40.188Z TRACE [api-service] [OrderResource] Health check passed
+2026-11-24T00:28:49.363Z INFO [inventory-service] [StockResource] Cache hit key=order:25
+2026-11-24T00:29:58.538Z DEBUG [notification-service] [RetryScheduler] Scheduled task completed
+2026-11-24T00:31:07.712Z INFO [auth-service] [SessionService] Database query completed durationMs=95
+2026-11-24T00:32:16.887Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T00:33:26.061Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T00:34:35.236Z INFO [auth-service] [TokenValidator] Request completed status=200 durationMs=69
+2026-11-24T00:35:44.410Z INFO [auth-service] [SessionService] Scheduled task completed
+2026-11-24T00:36:53.585Z INFO [notification-service] [SmtpClient] Scheduled task completed
+2026-11-24T00:38:02.759Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T00:39:11.934Z INFO [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T00:40:21.108Z INFO [notification-service] [RetryScheduler] Request completed status=204 durationMs=128
+2026-11-24T00:41:30.283Z INFO [notification-service] [NotificationConsumer] Health check passed
+2026-11-24T00:42:39.457Z DEBUG [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T00:43:48.632Z INFO [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T00:44:57.807Z INFO [notification-service] [DeliveryService] Connection returned to pool
+2026-11-24T00:46:06.981Z INFO [inventory-service] [StockResource] Request completed status=204 durationMs=108
+2026-11-24T00:47:16.156Z INFO [api-service] [RequestFilter] Database query completed durationMs=140
+2026-11-24T00:48:25.330Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T00:49:34.505Z DEBUG [notification-service] [NotificationConsumer] Request completed status=204 durationMs=41
+2026-11-24T00:50:43.679Z INFO [notification-service] [SmtpClient] Database query completed durationMs=211
+2026-11-24T00:51:52.854Z DEBUG [payment-service] [PaymentGateway] Health check passed
+2026-11-24T00:53:02.028Z INFO [inventory-service] [StockRepository] Cache hit key=order:46
+2026-11-24T00:54:11.203Z INFO [report-service] [ReportScheduler] Request completed status=200 durationMs=26
+2026-11-24T00:55:20.377Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T00:56:29.552Z INFO [report-service] [ReportScheduler] Health check passed
+2026-11-24T00:57:38.726Z DEBUG [inventory-service] [ReservationService] Health check passed
+2026-11-24T00:58:47.901Z INFO [auth-service] [TokenValidator] Connection returned to pool
+2026-11-24T00:59:57.076Z INFO [api-service] [RequestFilter] Database query completed durationMs=233
+2026-11-24T01:01:06.250Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T01:02:15.425Z WARN [payment-service] [PaymentResource] Queue depth above baseline
+2026-11-24T01:03:24.599Z INFO [api-service] [OrderService] Cache hit key=order:55
+2026-11-24T01:04:33.774Z DEBUG [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T01:05:42.948Z DEBUG [report-service] [ReportScheduler] Health check passed
+2026-11-24T01:06:52.123Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T01:08:01.297Z INFO [api-service] [OrderService] Scheduled task completed
+2026-11-24T01:09:10.472Z INFO [payment-service] [PaymentResource] Connection returned to pool
+2026-11-24T01:10:19.646Z INFO [notification-service] [RetryScheduler] Scheduled task completed
+2026-11-24T01:11:28.821Z INFO [notification-service] [DeliveryService] Database query completed durationMs=207
+2026-11-24T01:12:37.995Z INFO [notification-service] [NotificationConsumer] Processed event successfully
+2026-11-24T01:13:47.170Z INFO [report-service] [ExportService] Scheduled task completed
+2026-11-24T01:14:56.345Z INFO [payment-service] [PaymentResource] Database query completed durationMs=116
+2026-11-24T01:16:05.519Z INFO [payment-service] [PaymentGateway] Health check passed
+2026-11-24T01:17:14.694Z INFO [inventory-service] [StockRepository] Request completed status=204 durationMs=107
+2026-11-24T01:18:23.868Z INFO [api-service] [RequestFilter] Request completed status=204 durationMs=26
+2026-11-24T01:19:33.043Z DEBUG [auth-service] [SessionService] Scheduled task completed
+2026-11-24T01:20:42.217Z INFO [payment-service] [PaymentGateway] Health check passed
+2026-11-24T01:21:51.392Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T01:23:00.566Z INFO [inventory-service] [StockResource] Database query completed durationMs=71
+2026-11-24T01:24:09.741Z INFO [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T01:25:18.915Z INFO [inventory-service] [StockRepository] Health check passed
+2026-11-24T01:26:28.090Z INFO [payment-service] [PaymentResource] Connection returned to pool
+2026-11-24T01:27:37.265Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T01:28:46.439Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T01:29:55.614Z INFO [payment-service] [PaymentGateway] Processed event successfully
+2026-11-24T01:31:04.788Z TRACE [payment-service] [TransactionService] Cache hit key=order:79
+2026-11-24T01:32:13.963Z WARN [payment-service] [PaymentResource] Queue depth above baseline
+2026-11-24T01:33:23.137Z INFO [auth-service] [TokenValidator] Database query completed durationMs=212
+2026-11-24T01:34:32.312Z INFO [inventory-service] [StockRepository] Cache hit key=order:82
+2026-11-24T01:35:41.486Z INFO [auth-service] [TokenValidator] Request completed status=204 durationMs=9
+2026-11-24T01:36:50.661Z TRACE [report-service] [ReportRepository] Cache hit key=order:84
+2026-11-24T01:37:59.835Z INFO [payment-service] [TransactionService] Scheduled task completed
+2026-11-24T01:39:09.010Z INFO [inventory-service] [StockResource] Cache hit key=order:86
+2026-11-24T01:40:18.184Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T01:41:27.359Z INFO [inventory-service] [ReservationService] Scheduled task completed
+2026-11-24T01:42:36.534Z INFO [auth-service] [SessionService] Request completed status=200 durationMs=205
+2026-11-24T01:43:45.708Z DEBUG [payment-service] [TransactionService] Request completed status=204 durationMs=155
+2026-11-24T01:44:54.883Z INFO [report-service] [ReportScheduler] Cache hit key=order:91
+2026-11-24T01:46:04.057Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=147
+2026-11-24T01:47:13.232Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T01:48:22.406Z INFO [inventory-service] [StockResource] Database query completed durationMs=59
+2026-11-24T01:49:31.581Z INFO [auth-service] [SessionService] Cache hit key=order:95
+2026-11-24T01:50:40.755Z INFO [payment-service] [PaymentGateway] Request completed status=204 durationMs=41
+2026-11-24T01:51:49.930Z INFO [payment-service] [PaymentResource] Database query completed durationMs=109
+2026-11-24T01:52:59.104Z DEBUG [api-service] [RequestFilter] Processed event successfully
+2026-11-24T01:54:08.279Z INFO [payment-service] [PaymentGateway] Cache hit key=order:99
+2026-11-24T01:55:17.453Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T01:56:26.628Z INFO [report-service] [ReportRepository] Database query completed durationMs=14
+2026-11-24T01:57:35.803Z INFO [report-service] [ReportScheduler] Request accepted status=202
+2026-11-24T01:58:44.977Z TRACE [api-service] [OrderResource] Cache hit key=order:103
+2026-11-24T01:59:54.152Z INFO [notification-service] [SmtpClient] Scheduled task completed
+2026-11-24T02:01:03.326Z INFO [notification-service] [DeliveryService] Processed event successfully
+2026-11-24T02:02:12.501Z INFO [report-service] [ReportRepository] Cache hit key=order:106
+2026-11-24T02:03:21.675Z INFO [auth-service] [KeycloakClient] Cache hit key=order:107
+2026-11-24T02:04:30.850Z DEBUG [payment-service] [TransactionService] Health check passed
+2026-11-24T02:05:40.024Z INFO [api-service] [OrderResource] Cache hit key=order:109
+2026-11-24T02:06:49.199Z INFO [api-service] [OrderService] Connection returned to pool
+2026-11-24T02:07:58.373Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T02:09:07.548Z INFO [api-service] [OrderService] Connection returned to pool
+2026-11-24T02:10:16.722Z DEBUG [notification-service] [RetryScheduler] Health check passed
+2026-11-24T02:11:25.897Z INFO [notification-service] [RetryScheduler] Database query completed durationMs=32
+2026-11-24T02:12:35.072Z INFO [notification-service] [RetryScheduler] Request completed status=204 durationMs=102
+2026-11-24T02:13:44.246Z INFO [inventory-service] [ReservationService] Scheduled task completed
+2026-11-24T02:14:53.421Z INFO [notification-service] [DeliveryService] Processed event successfully
+2026-11-24T02:16:02.595Z INFO [notification-service] [DeliveryService] Processed event successfully
+2026-11-24T02:17:11.770Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T02:18:20.944Z INFO [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T02:19:30.119Z INFO [auth-service] [SessionService] Connection returned to pool
+2026-11-24T02:20:39.293Z INFO [report-service] [ReportRepository] Health check passed
+2026-11-24T02:21:48.468Z INFO [api-service] [OrderResource] Database query completed durationMs=60
+2026-11-24T02:22:57.642Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T02:24:06.817Z INFO [report-service] [ReportRepository] Health check passed
+2026-11-24T02:25:15.991Z DEBUG [api-service] [OrderService] Request accepted status=202
+2026-11-24T02:26:25.166Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T02:27:34.341Z INFO [report-service] [ExportService] Database query completed durationMs=226
+2026-11-24T02:28:43.515Z INFO [api-service] [HealthCheck] Health check passed
+2026-11-24T02:29:52.690Z INFO [api-service] [OrderResource] Request accepted status=202
+2026-11-24T02:31:01.864Z INFO [report-service] [ExportService] Processed event successfully
+2026-11-24T02:32:11.039Z DEBUG [notification-service] [SmtpClient] Request completed status=200 durationMs=148
+2026-11-24T02:33:20.213Z INFO [payment-service] [TransactionService] Request completed status=204 durationMs=46
+2026-11-24T02:34:29.388Z INFO [payment-service] [TransactionService] Database query completed durationMs=222
+2026-11-24T02:35:38.562Z DEBUG [auth-service] [SessionService] Processed event successfully
+2026-11-24T02:36:47.737Z ERROR [inventory-service] [StockResource] Invalid request payload status=422
+2026-11-24T02:37:56.911Z INFO [notification-service] [SmtpClient] Cache hit key=order:137
+2026-11-24T02:39:06.086Z INFO [report-service] [ReportRepository] Database query completed durationMs=163
+2026-11-24T02:40:15.261Z INFO [inventory-service] [StockRepository] Health check passed
+2026-11-24T02:41:24.435Z INFO [auth-service] [SessionService] Request accepted status=202
+2026-11-24T02:42:33.610Z INFO [inventory-service] [StockRepository] Health check passed
+2026-11-24T02:43:42.784Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T02:44:51.959Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T02:46:01.133Z INFO [notification-service] [DeliveryService] Database query completed durationMs=89
+2026-11-24T02:47:10.308Z INFO [auth-service] [SessionService] Connection returned to pool
+2026-11-24T02:48:19.482Z DEBUG [payment-service] [TransactionService] Request completed status=200 durationMs=28
+2026-11-24T02:49:28.657Z INFO [report-service] [ReportRepository] Processed event successfully
+2026-11-24T02:50:37.831Z ERROR [inventory-service] [StockResource] OptimisticLockException: concurrent update; operation rolled back
+2026-11-24T02:51:47.006Z INFO [notification-service] [RetryScheduler] Database query completed durationMs=26
+2026-11-24T02:52:56.180Z INFO [report-service] [ReportRepository] Request accepted status=202
+2026-11-24T02:54:05.355Z INFO [report-service] [ReportScheduler] Database query completed durationMs=188
+2026-11-24T02:55:14.530Z INFO [report-service] [ReportScheduler] Health check passed
+2026-11-24T02:56:23.704Z INFO [api-service] [RequestFilter] Health check passed
+2026-11-24T02:57:32.879Z INFO [auth-service] [TokenValidator] Connection returned to pool
+2026-11-24T02:58:42.053Z DEBUG [api-service] [OrderService] Scheduled task completed
+2026-11-24T02:59:51.228Z INFO [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T03:01:00.402Z INFO [report-service] [ReportScheduler] Request accepted status=202
+2026-11-24T03:02:09.577Z INFO [payment-service] [PaymentResource] Processed event successfully
+2026-11-24T03:03:18.751Z INFO [report-service] [ReportScheduler] Request completed status=200 durationMs=159
+2026-11-24T03:04:27.926Z INFO [report-service] [ReportScheduler] Cache hit key=order:160
+2026-11-24T03:05:37.100Z DEBUG [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T03:06:46.275Z DEBUG [notification-service] [NotificationConsumer] Processed event successfully
+2026-11-24T03:07:55.449Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T03:09:04.624Z INFO [notification-service] [SmtpClient] Health check passed
+2026-11-24T03:10:13.799Z INFO [auth-service] [SessionService] Database query completed durationMs=202
+2026-11-24T03:11:22.973Z DEBUG [report-service] [ReportScheduler] Database query completed durationMs=55
+2026-11-24T03:12:32.148Z INFO [auth-service] [SessionService] Scheduled task completed
+2026-11-24T03:13:41.322Z DEBUG [report-service] [ReportScheduler] Cache hit key=order:168
+2026-11-24T03:14:50.497Z INFO [inventory-service] [StockResource] Health check passed
+2026-11-24T03:15:59.671Z TRACE [api-service] [OrderService] Processed event successfully
+2026-11-24T03:17:08.846Z INFO [auth-service] [KeycloakClient] Processed event successfully
+2026-11-24T03:18:18.020Z INFO [inventory-service] [StockResource] Health check passed
+2026-11-24T03:19:27.195Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=205
+2026-11-24T03:20:36.369Z INFO [inventory-service] [ReservationService] Request completed status=204 durationMs=199
+2026-11-24T03:21:45.544Z INFO [inventory-service] [StockRepository] Health check passed
+2026-11-24T03:22:54.718Z INFO [auth-service] [SessionService] Database query completed durationMs=24
+2026-11-24T03:24:03.893Z INFO [payment-service] [PaymentResource] Cache hit key=order:177
+2026-11-24T03:25:13.068Z INFO [notification-service] [RetryScheduler] Health check passed
+2026-11-24T03:26:22.242Z INFO [report-service] [ReportRepository] Cache hit key=order:179
+2026-11-24T03:27:31.417Z TRACE [notification-service] [NotificationConsumer] Health check passed
+2026-11-24T03:28:40.591Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T03:29:49.766Z INFO [api-service] [OrderResource] Processed event successfully
+2026-11-24T03:30:58.940Z INFO [payment-service] [TransactionService] Database query completed durationMs=45
+2026-11-24T03:32:08.115Z INFO [payment-service] [PaymentResource] Database query completed durationMs=190
+2026-11-24T03:33:17.289Z INFO [api-service] [RequestFilter] Scheduled task completed
+2026-11-24T03:34:26.464Z INFO [auth-service] [TokenValidator] Health check passed
+2026-11-24T03:35:35.638Z INFO [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T03:36:44.813Z INFO [auth-service] [TokenValidator] Database query completed durationMs=200
+2026-11-24T03:37:53.987Z INFO [api-service] [RequestFilter] Request completed status=204 durationMs=3
+2026-11-24T03:39:03.162Z INFO [api-service] [RequestFilter] Connection returned to pool
+2026-11-24T03:40:12.337Z INFO [inventory-service] [StockResource] Request completed status=200 durationMs=144
+2026-11-24T03:41:21.511Z INFO [report-service] [ExportService] Cache hit key=order:192
+2026-11-24T03:42:30.686Z DEBUG [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T03:43:39.860Z INFO [api-service] [OrderService] Request completed status=200 durationMs=48
+2026-11-24T03:44:49.035Z TRACE [notification-service] [NotificationConsumer] Health check passed
+2026-11-24T03:45:58.209Z DEBUG [inventory-service] [StockRepository] Database query completed durationMs=86
+2026-11-24T03:47:07.384Z INFO [api-service] [HealthCheck] Cache hit key=order:197
+2026-11-24T03:48:16.558Z INFO [auth-service] [KeycloakClient] Cache hit key=order:198
+2026-11-24T03:49:25.733Z WARN [payment-service] [TransactionService] Transient upstream timeout; retry scheduled
+2026-11-24T03:50:34.907Z TRACE [notification-service] [NotificationConsumer] Request completed status=200 durationMs=62
+2026-11-24T03:51:44.082Z INFO [auth-service] [KeycloakClient] Request completed status=200 durationMs=88
+2026-11-24T03:52:53.257Z DEBUG [api-service] [HealthCheck] Database query completed durationMs=29
+2026-11-24T03:54:02.431Z INFO [notification-service] [SmtpClient] Request completed status=200 durationMs=39
+2026-11-24T03:55:11.606Z INFO [report-service] [ReportRepository] Cache hit key=order:204
+2026-11-24T03:56:20.780Z INFO [auth-service] [KeycloakClient] Request accepted status=202
+2026-11-24T03:57:29.955Z INFO [report-service] [ReportScheduler] Request completed status=204 durationMs=37
+2026-11-24T03:58:39.129Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=114
+2026-11-24T03:59:48.304Z INFO [report-service] [ReportScheduler] Database query completed durationMs=220
+2026-11-24T04:00:57.478Z INFO [payment-service] [PaymentGateway] Request accepted status=202
+2026-11-24T04:02:06.653Z INFO [inventory-service] [StockRepository] Cache hit key=order:210
+2026-11-24T04:03:15.827Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T04:04:25.002Z INFO [inventory-service] [StockRepository] Request completed status=204 durationMs=94
+2026-11-24T04:05:34.176Z INFO [notification-service] [DeliveryService] Database query completed durationMs=221
+2026-11-24T04:06:43.351Z INFO [api-service] [RequestFilter] Database query completed durationMs=214
+2026-11-24T04:07:52.526Z INFO [report-service] [ExportService] Cache hit key=order:215
+2026-11-24T04:09:01.700Z INFO [payment-service] [PaymentResource] Cache hit key=order:216
+2026-11-24T04:10:10.875Z INFO [inventory-service] [ReservationService] Database query completed durationMs=69
+2026-11-24T04:11:20.049Z TRACE [notification-service] [NotificationConsumer] Connection returned to pool
+2026-11-24T04:12:29.224Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T04:13:38.398Z INFO [notification-service] [NotificationConsumer] Cache hit key=order:220
+2026-11-24T04:14:47.573Z INFO [notification-service] [DeliveryService] Health check passed
+2026-11-24T04:15:56.747Z DEBUG [auth-service] [KeycloakClient] Health check passed
+2026-11-24T04:17:05.922Z DEBUG [api-service] [OrderResource] Connection returned to pool
+2026-11-24T04:18:15.096Z DEBUG [notification-service] [NotificationConsumer] Request accepted status=202
+2026-11-24T04:19:24.271Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T04:20:33.445Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T04:21:42.620Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T04:22:51.795Z DEBUG [payment-service] [PaymentGateway] Request completed status=200 durationMs=160
+2026-11-24T04:24:00.969Z INFO [auth-service] [SessionService] Database query completed durationMs=130
+2026-11-24T04:25:10.144Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T04:26:19.318Z INFO [inventory-service] [StockResource] Request completed status=204 durationMs=66
+2026-11-24T04:27:28.493Z DEBUG [report-service] [ExportService] Scheduled task completed
+2026-11-24T04:28:37.667Z INFO [report-service] [ReportRepository] Connection returned to pool
+2026-11-24T04:29:46.842Z INFO [auth-service] [SessionService] Database query completed durationMs=49
+2026-11-24T04:30:56.016Z INFO [api-service] [OrderService] Request completed status=200 durationMs=232
+2026-11-24T04:32:05.191Z DEBUG [payment-service] [PaymentResource] Connection returned to pool
+2026-11-24T04:33:14.365Z ERROR [payment-service] [TransactionService] Invalid request payload status=422
+2026-11-24T04:34:23.540Z INFO [report-service] [ReportScheduler] Request completed status=200 durationMs=198
+2026-11-24T04:35:32.714Z INFO [notification-service] [DeliveryService] Processed event successfully
+2026-11-24T04:36:41.889Z DEBUG [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T04:37:51.064Z INFO [auth-service] [TokenValidator] Request accepted status=202
+2026-11-24T04:39:00.238Z INFO [auth-service] [TokenValidator] Cache hit key=order:242
+2026-11-24T04:40:09.413Z INFO [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T04:41:18.587Z INFO [api-service] [RequestFilter] Cache hit key=order:244
+2026-11-24T04:42:27.762Z INFO [auth-service] [KeycloakClient] Cache hit key=order:245
+2026-11-24T04:43:36.936Z INFO [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T04:44:46.111Z INFO [api-service] [OrderResource] Processed event successfully
+2026-11-24T04:45:55.285Z WARN [api-service] [OrderService] Queue depth above baseline
+2026-11-24T04:47:04.460Z INFO [auth-service] [TokenValidator] Request accepted status=202
+2026-11-24T04:48:13.634Z DEBUG [notification-service] [DeliveryService] Connection returned to pool
+2026-11-24T04:49:22.809Z INFO [payment-service] [PaymentResource] Request completed status=204 durationMs=180
+2026-11-24T04:50:31.983Z INFO [auth-service] [KeycloakClient] Processed event successfully
+2026-11-24T04:51:41.158Z INFO [payment-service] [TransactionService] Processed event successfully
+2026-11-24T04:52:50.333Z TRACE [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T04:53:59.507Z INFO [auth-service] [TokenValidator] Request accepted status=202
+2026-11-24T04:55:08.682Z INFO [auth-service] [TokenValidator] Health check passed
+2026-11-24T04:56:17.856Z INFO [notification-service] [RetryScheduler] Cache hit key=order:257
+2026-11-24T04:57:27.031Z INFO [payment-service] [PaymentResource] Health check passed
+2026-11-24T04:58:36.205Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T04:59:45.380Z INFO [api-service] [OrderService] Health check passed
+2026-11-24T05:00:54.554Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=101
+2026-11-24T05:02:03.729Z INFO [inventory-service] [ReservationService] Processed event successfully
+2026-11-24T05:03:12.903Z DEBUG [inventory-service] [StockRepository] Request accepted status=202
+2026-11-24T05:04:22.078Z DEBUG [inventory-service] [StockResource] Cache hit key=order:264
+2026-11-24T05:05:31.253Z DEBUG [inventory-service] [StockResource] Request completed status=200 durationMs=78
+2026-11-24T05:06:40.427Z INFO [api-service] [OrderService] Health check passed
+2026-11-24T05:07:49.602Z DEBUG [payment-service] [PaymentResource] Processed event successfully
+2026-11-24T05:08:58.776Z INFO [api-service] [RequestFilter] Connection returned to pool
+2026-11-24T05:10:07.951Z TRACE [api-service] [HealthCheck] Processed event successfully
+2026-11-24T05:11:17.125Z INFO [inventory-service] [StockResource] Request accepted status=202
+2026-11-24T05:12:26.300Z INFO [notification-service] [DeliveryService] Request completed status=204 durationMs=70
+2026-11-24T05:13:35.474Z INFO [report-service] [ReportRepository] Health check passed
+2026-11-24T05:14:44.649Z INFO [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T05:15:53.823Z INFO [api-service] [OrderService] Health check passed
+2026-11-24T05:17:02.998Z INFO [report-service] [ExportService] Cache hit key=order:275
+2026-11-24T05:18:12.172Z INFO [api-service] [OrderResource] Database query completed durationMs=23
+2026-11-24T05:19:21.347Z INFO [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T05:20:30.522Z INFO [inventory-service] [ReservationService] Request completed status=204 durationMs=102
+2026-11-24T05:21:39.696Z DEBUG [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T05:22:48.871Z INFO [inventory-service] [StockResource] Connection returned to pool
+2026-11-24T05:23:58.045Z INFO [notification-service] [RetryScheduler] Processed event successfully
+2026-11-24T05:25:07.220Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T05:26:16.394Z WARN [auth-service] [KeycloakClient] Slow request durationMs=820
+2026-11-24T05:27:25.569Z INFO [inventory-service] [ReservationService] Request completed status=204 durationMs=178
+2026-11-24T05:28:34.743Z DEBUG [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T05:29:43.918Z DEBUG [api-service] [HealthCheck] Request completed status=200 durationMs=131
+2026-11-24T05:30:53.092Z DEBUG [auth-service] [SessionService] Processed event successfully
+2026-11-24T05:32:02.267Z TRACE [inventory-service] [StockResource] Processed event successfully
+2026-11-24T05:33:11.441Z INFO [notification-service] [SmtpClient] Health check passed
+2026-11-24T05:34:20.616Z ERROR [inventory-service] [StockResource] OptimisticLockException: concurrent update; operation rolled back
+2026-11-24T05:35:29.791Z DEBUG [payment-service] [PaymentGateway] Health check passed
+2026-11-24T05:36:38.965Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T05:37:48.140Z INFO [payment-service] [TransactionService] Request completed status=200 durationMs=204
+2026-11-24T05:38:57.314Z INFO [report-service] [ExportService] Scheduled task completed
+2026-11-24T05:40:06.489Z INFO [inventory-service] [StockResource] Health check passed
+2026-11-24T05:41:15.663Z DEBUG [api-service] [RequestFilter] Request completed status=204 durationMs=228
+2026-11-24T05:42:24.838Z INFO [payment-service] [PaymentGateway] Connection returned to pool
+2026-11-24T05:43:34.012Z INFO [auth-service] [KeycloakClient] Database query completed durationMs=106
+2026-11-24T05:44:43.187Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T05:45:52.361Z INFO [notification-service] [NotificationConsumer] Database query completed durationMs=232
+2026-11-24T05:47:01.536Z INFO [payment-service] [PaymentResource] Database query completed durationMs=82
+2026-11-24T05:48:10.710Z DEBUG [payment-service] [PaymentGateway] Health check passed
+2026-11-24T05:49:19.885Z INFO [notification-service] [SmtpClient] Connection returned to pool
+2026-11-24T05:50:29.060Z INFO [payment-service] [PaymentGateway] Health check passed
+2026-11-24T05:51:38.234Z DEBUG [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T05:52:47.409Z DEBUG [inventory-service] [ReservationService] Request completed status=200 durationMs=134
+2026-11-24T05:53:56.583Z INFO [notification-service] [NotificationConsumer] Request completed status=204 durationMs=106
+2026-11-24T05:55:05.758Z INFO [notification-service] [NotificationConsumer] Cache hit key=order:308
+2026-11-24T05:56:14.932Z INFO [api-service] [OrderResource] Request completed status=200 durationMs=238
+2026-11-24T05:57:24.107Z INFO [payment-service] [TransactionService] Request accepted status=202
+2026-11-24T05:58:33.281Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T05:59:42.456Z INFO [api-service] [OrderResource] Connection returned to pool
+2026-11-24T06:00:51.630Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T06:02:00.805Z DEBUG [payment-service] [TransactionService] Health check passed
+2026-11-24T06:03:09.979Z INFO [api-service] [HealthCheck] Cache hit key=order:315
+2026-11-24T06:04:19.154Z INFO [notification-service] [SmtpClient] Database query completed durationMs=169
+2026-11-24T06:05:28.329Z INFO [inventory-service] [ReservationService] Request completed status=200 durationMs=124
+2026-11-24T06:06:37.503Z INFO [notification-service] [SmtpClient] Request completed status=200 durationMs=60
+2026-11-24T06:07:46.678Z DEBUG [payment-service] [TransactionService] Database query completed durationMs=185
+2026-11-24T06:08:55.852Z INFO [report-service] [ExportService] Scheduled task completed
+2026-11-24T06:10:05.027Z INFO [payment-service] [PaymentGateway] Connection returned to pool
+2026-11-24T06:11:14.201Z DEBUG [report-service] [ExportService] Scheduled task completed
+2026-11-24T06:12:23.376Z INFO [api-service] [RequestFilter] Request accepted status=202
+2026-11-24T06:13:32.550Z INFO [report-service] [ExportService] Database query completed durationMs=178
+2026-11-24T06:14:41.725Z INFO [api-service] [HealthCheck] Database query completed durationMs=166
+2026-11-24T06:15:50.899Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=51
+2026-11-24T06:17:00.074Z DEBUG [notification-service] [SmtpClient] Scheduled task completed
+2026-11-24T06:18:09.248Z INFO [payment-service] [TransactionService] Request completed status=200 durationMs=170
+2026-11-24T06:19:18.423Z INFO [inventory-service] [StockRepository] Scheduled task completed
+2026-11-24T06:20:27.598Z INFO [inventory-service] [ReservationService] Cache hit key=order:330
+2026-11-24T06:21:36.772Z INFO [report-service] [ExportService] Request completed status=204 durationMs=166
+2026-11-24T06:22:45.947Z INFO [inventory-service] [ReservationService] Database query completed durationMs=219
+2026-11-24T06:23:55.121Z INFO [notification-service] [SmtpClient] Connection returned to pool
+2026-11-24T06:25:04.296Z INFO [report-service] [ReportRepository] Request completed status=204 durationMs=198
+2026-11-24T06:26:13.470Z INFO [notification-service] [RetryScheduler] Cache hit key=order:335
+2026-11-24T06:27:22.645Z INFO [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T06:28:31.819Z INFO [payment-service] [TransactionService] Health check passed
+2026-11-24T06:29:40.994Z INFO [api-service] [RequestFilter] Cache hit key=order:338
+2026-11-24T06:30:50.168Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T06:31:59.343Z ERROR [notification-service] [SmtpClient] OptimisticLockException: concurrent update; operation rolled back
+2026-11-24T06:33:08.518Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T06:34:17.692Z INFO [api-service] [HealthCheck] Processed event successfully
+2026-11-24T06:35:26.867Z INFO [report-service] [ReportScheduler] Database query completed durationMs=56
+2026-11-24T06:36:36.041Z INFO [notification-service] [SmtpClient] Health check passed
+2026-11-24T06:37:45.216Z INFO [auth-service] [KeycloakClient] Scheduled task completed
+2026-11-24T06:38:54.390Z INFO [inventory-service] [StockRepository] Request completed status=204 durationMs=54
+2026-11-24T06:40:03.565Z TRACE [report-service] [ReportRepository] Request accepted status=202
+2026-11-24T06:41:12.739Z INFO [auth-service] [TokenValidator] Request completed status=200 durationMs=163
+2026-11-24T06:42:21.914Z INFO [report-service] [ReportScheduler] Request accepted status=202
+2026-11-24T06:43:31.088Z INFO [notification-service] [NotificationConsumer] Database query completed durationMs=45
+2026-11-24T06:44:40.263Z INFO [api-service] [RequestFilter] Database query completed durationMs=119
+2026-11-24T06:45:49.437Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T06:46:58.612Z INFO [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T06:48:07.787Z TRACE [notification-service] [SmtpClient] Scheduled task completed
+2026-11-24T06:49:16.961Z INFO [notification-service] [SmtpClient] Processed event successfully
+2026-11-24T06:50:26.136Z INFO [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T06:51:35.310Z INFO [payment-service] [TransactionService] Request completed status=200 durationMs=99
+2026-11-24T06:52:44.485Z DEBUG [report-service] [ReportRepository] Request completed status=200 durationMs=155
+2026-11-24T06:53:53.659Z INFO [api-service] [RequestFilter] Request completed status=200 durationMs=15
+2026-11-24T06:55:02.834Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T06:56:12.008Z INFO [auth-service] [KeycloakClient] Processed event successfully
+2026-11-24T06:57:21.183Z INFO [report-service] [ExportService] Database query completed durationMs=110
+2026-11-24T06:58:30.357Z INFO [report-service] [ReportScheduler] Database query completed durationMs=162
+2026-11-24T06:59:39.532Z INFO [auth-service] [SessionService] Health check passed
+2026-11-24T07:00:48.706Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T07:01:57.881Z INFO [api-service] [HealthCheck] Cache hit key=order:26
+2026-11-24T07:03:07.056Z WARN [payment-service] [TransactionService] Queue depth above baseline
+2026-11-24T07:04:16.230Z INFO [payment-service] [PaymentResource] Connection returned to pool
+2026-11-24T07:05:25.405Z INFO [notification-service] [DeliveryService] Request completed status=200 durationMs=6
+2026-11-24T07:06:34.579Z DEBUG [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T07:07:43.754Z INFO [api-service] [RequestFilter] Health check passed
+2026-11-24T07:08:52.928Z INFO [payment-service] [TransactionService] Database query completed durationMs=70
+2026-11-24T07:10:02.103Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T07:11:11.277Z INFO [api-service] [OrderService] Request accepted status=202
+2026-11-24T07:12:20.452Z INFO [report-service] [ReportScheduler] Request completed status=200 durationMs=5
+2026-11-24T07:13:29.626Z INFO [notification-service] [SmtpClient] Connection returned to pool
+2026-11-24T07:14:38.801Z INFO [payment-service] [TransactionService] Request accepted status=202
+2026-11-24T07:15:47.975Z INFO [api-service] [HealthCheck] Connection returned to pool
+2026-11-24T07:16:57.150Z DEBUG [inventory-service] [ReservationService] Scheduled task completed
+2026-11-24T07:18:06.325Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=219
+2026-11-24T07:19:15.499Z INFO [notification-service] [NotificationConsumer] Connection returned to pool
+2026-11-24T07:20:24.674Z INFO [auth-service] [SessionService] Scheduled task completed
+2026-11-24T07:21:33.848Z INFO [payment-service] [TransactionService] Processed event successfully
+2026-11-24T07:22:43.023Z DEBUG [inventory-service] [StockResource] Connection returned to pool
+2026-11-24T07:23:52.197Z INFO [api-service] [OrderService] Request completed status=200 durationMs=183
+2026-11-24T07:25:01.372Z DEBUG [report-service] [ExportService] Cache hit key=order:46
+2026-11-24T07:26:10.546Z INFO [payment-service] [TransactionService] Health check passed
+2026-11-24T07:27:19.721Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T07:28:28.895Z INFO [report-service] [ExportService] Request completed status=204 durationMs=231
+2026-11-24T07:29:38.070Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T07:30:47.244Z DEBUG [inventory-service] [StockRepository] Health check passed
+2026-11-24T07:31:56.419Z INFO [inventory-service] [StockRepository] Database query completed durationMs=15
+2026-11-24T07:33:05.594Z INFO [auth-service] [TokenValidator] Scheduled task completed
+2026-11-24T07:34:14.768Z INFO [notification-service] [NotificationConsumer] Connection returned to pool
+2026-11-24T07:35:23.943Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T07:36:33.117Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T07:37:42.292Z INFO [auth-service] [SessionService] Health check passed
+2026-11-24T07:38:51.466Z INFO [auth-service] [SessionService] Request completed status=204 durationMs=146
+2026-11-24T07:40:00.641Z TRACE [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T07:41:09.815Z DEBUG [api-service] [OrderResource] Request accepted status=202
+2026-11-24T07:42:18.990Z INFO [auth-service] [SessionService] Request accepted status=202
+2026-11-24T07:43:28.164Z INFO [inventory-service] [StockResource] Cache hit key=order:62
+2026-11-24T07:44:37.339Z DEBUG [payment-service] [PaymentGateway] Database query completed durationMs=143
+2026-11-24T07:45:46.514Z INFO [auth-service] [KeycloakClient] Request completed status=200 durationMs=232
+2026-11-24T07:46:55.688Z INFO [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T07:48:04.863Z INFO [payment-service] [TransactionService] Health check passed
+2026-11-24T07:49:14.037Z INFO [inventory-service] [StockResource] Cache hit key=order:67
+2026-11-24T07:50:23.212Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=240
+2026-11-24T07:51:32.386Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T07:52:41.561Z TRACE [report-service] [ExportService] Processed event successfully
+2026-11-24T07:53:50.735Z INFO [api-service] [RequestFilter] Scheduled task completed
+2026-11-24T07:54:59.910Z TRACE [auth-service] [KeycloakClient] Processed event successfully
+2026-11-24T07:56:09.084Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T07:57:18.259Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T07:58:27.433Z WARN [inventory-service] [StockRepository] Queue depth above baseline
+2026-11-24T07:59:36.608Z INFO [payment-service] [PaymentGateway] Processed event successfully
+2026-11-24T08:00:45.783Z INFO [inventory-service] [ReservationService] Request completed status=204 durationMs=79
+2026-11-24T08:01:54.957Z DEBUG [report-service] [ExportService] Request completed status=204 durationMs=164
+2026-11-24T08:03:04.132Z INFO [notification-service] [SmtpClient] Database query completed durationMs=178
+2026-11-24T08:04:13.306Z INFO [payment-service] [TransactionService] Processed event successfully
+2026-11-24T08:05:22.481Z INFO [auth-service] [SessionService] Health check passed
+2026-11-24T08:06:31.655Z INFO [payment-service] [TransactionService] Scheduled task completed
+2026-11-24T08:07:40.830Z INFO [report-service] [ExportService] Scheduled task completed
+2026-11-24T08:08:50.004Z INFO [api-service] [RequestFilter] Processed event successfully
+2026-11-24T08:09:59.179Z INFO [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T08:11:08.353Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=179
+2026-11-24T08:12:17.528Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=94
+2026-11-24T08:13:26.702Z INFO [inventory-service] [StockResource] Request completed status=204 durationMs=224
+2026-11-24T08:14:35.877Z INFO [notification-service] [DeliveryService] Database query completed durationMs=180
+2026-11-24T08:15:45.052Z TRACE [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T08:16:54.226Z WARN [report-service] [ReportRepository] Cache miss; fallback to database
+2026-11-24T08:18:03.401Z DEBUG [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T08:19:12.575Z INFO [auth-service] [SessionService] Cache hit key=order:93
+2026-11-24T08:20:21.750Z INFO [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T08:21:30.924Z WARN [api-service] [OrderResource] Queue depth above baseline
+2026-11-24T08:22:40.099Z INFO [api-service] [HealthCheck] Database query completed durationMs=36
+2026-11-24T08:23:49.273Z INFO [notification-service] [RetryScheduler] Connection returned to pool
+2026-11-24T08:24:58.448Z INFO [notification-service] [NotificationConsumer] Request accepted status=202
+2026-11-24T08:26:07.622Z INFO [api-service] [OrderService] Request completed status=204 durationMs=94
+2026-11-24T08:27:16.797Z INFO [api-service] [OrderService] Processed event successfully
+2026-11-24T08:28:25.971Z INFO [api-service] [OrderResource] Request completed status=204 durationMs=106
+2026-11-24T08:29:35.146Z INFO [api-service] [OrderService] Cache hit key=order:102
+2026-11-24T08:30:44.321Z INFO [payment-service] [PaymentGateway] Cache hit key=order:103
+2026-11-24T08:31:53.495Z INFO [auth-service] [SessionService] Request completed status=204 durationMs=213
+2026-11-24T08:33:02.670Z INFO [report-service] [ReportScheduler] Request accepted status=202
+2026-11-24T08:34:11.844Z TRACE [notification-service] [SmtpClient] Request accepted status=202
+2026-11-24T08:35:21.019Z INFO [api-service] [HealthCheck] Database query completed durationMs=9
+2026-11-24T08:36:30.193Z INFO [auth-service] [KeycloakClient] Request completed status=204 durationMs=117
+2026-11-24T08:37:39.368Z INFO [inventory-service] [StockResource] Cache hit key=order:109
+2026-11-24T08:38:48.542Z TRACE [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T08:39:57.717Z INFO [auth-service] [SessionService] Health check passed
+2026-11-24T08:41:06.891Z DEBUG [report-service] [ExportService] Scheduled task completed
+2026-11-24T08:42:16.066Z INFO [api-service] [OrderResource] Scheduled task completed
+2026-11-24T08:43:25.240Z INFO [api-service] [OrderResource] Request accepted status=202
+2026-11-24T08:44:34.415Z INFO [api-service] [RequestFilter] Database query completed durationMs=145
+2026-11-24T08:45:43.590Z DEBUG [api-service] [OrderResource] Scheduled task completed
+2026-11-24T08:46:52.764Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T08:48:01.939Z INFO [inventory-service] [ReservationService] Request completed status=200 durationMs=167
+2026-11-24T08:49:11.113Z INFO [report-service] [ExportService] Request completed status=200 durationMs=182
+2026-11-24T08:50:20.288Z TRACE [api-service] [OrderService] Health check passed
+2026-11-24T08:51:29.462Z INFO [report-service] [ReportRepository] Database query completed durationMs=198
+2026-11-24T08:52:38.637Z INFO [inventory-service] [StockRepository] Request completed status=200 durationMs=124
+2026-11-24T08:53:47.811Z INFO [notification-service] [SmtpClient] Scheduled task completed
+2026-11-24T08:54:56.986Z WARN [auth-service] [KeycloakClient] Cache miss; fallback to database
+2026-11-24T08:56:06.160Z INFO [api-service] [OrderResource] Request completed status=200 durationMs=149
+2026-11-24T08:57:15.335Z INFO [auth-service] [KeycloakClient] Health check passed
+2026-11-24T08:58:24.510Z INFO [notification-service] [RetryScheduler] Request completed status=204 durationMs=39
+2026-11-24T08:59:33.684Z INFO [notification-service] [SmtpClient] Database query completed durationMs=52
+2026-11-24T09:00:42.859Z INFO [api-service] [OrderResource] Request completed status=200 durationMs=220
+2026-11-24T09:01:52.033Z INFO [auth-service] [KeycloakClient] Health check passed
+2026-11-24T09:03:01.208Z INFO [report-service] [ReportScheduler] Cache hit key=order:131
+2026-11-24T09:04:10.382Z TRACE [auth-service] [KeycloakClient] Request accepted status=202
+2026-11-24T09:05:19.557Z INFO [report-service] [ExportService] Database query completed durationMs=161
+2026-11-24T09:06:28.731Z INFO [api-service] [OrderResource] Connection returned to pool
+2026-11-24T09:07:37.906Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T09:08:47.080Z DEBUG [auth-service] [KeycloakClient] Scheduled task completed
+2026-11-24T09:09:56.255Z INFO [api-service] [OrderService] Cache hit key=order:137
+2026-11-24T09:11:05.429Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T09:12:14.604Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T09:13:23.779Z DEBUG [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T09:14:32.953Z INFO [api-service] [OrderResource] Health check passed
+2026-11-24T09:15:42.128Z DEBUG [payment-service] [PaymentResource] Cache hit key=order:142
+2026-11-24T09:16:51.302Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T09:18:00.477Z DEBUG [api-service] [RequestFilter] Scheduled task completed
+2026-11-24T09:19:09.651Z DEBUG [auth-service] [TokenValidator] Request completed status=204 durationMs=69
+2026-11-24T09:20:18.826Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T09:21:28.000Z DEBUG [inventory-service] [StockResource] Database query completed durationMs=37
+2026-11-24T09:22:37.175Z INFO [inventory-service] [ReservationService] Scheduled task completed
+2026-11-24T09:23:46.349Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T09:24:55.524Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T09:26:04.698Z DEBUG [auth-service] [SessionService] Processed event successfully
+2026-11-24T09:27:13.873Z TRACE [report-service] [ReportRepository] Request completed status=200 durationMs=59
+2026-11-24T09:28:23.048Z INFO [inventory-service] [StockResource] Request accepted status=202
+2026-11-24T09:29:32.222Z INFO [api-service] [OrderResource] Request accepted status=202
+2026-11-24T09:30:41.397Z DEBUG [inventory-service] [StockRepository] Request completed status=200 durationMs=169
+2026-11-24T09:31:50.571Z INFO [payment-service] [PaymentResource] Request completed status=204 durationMs=165
+2026-11-24T09:32:59.746Z INFO [payment-service] [TransactionService] Request completed status=204 durationMs=148
+2026-11-24T09:34:08.920Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T09:35:18.095Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T09:36:27.269Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-000
+2026-11-24T09:37:36.444Z INFO [inventory-service] [ReservationService] Processed event successfully
+2026-11-24T09:38:45.618Z INFO [notification-service] [SmtpClient] Database query completed durationMs=57
+2026-11-24T09:39:54.793Z INFO [notification-service] [SmtpClient] Health check passed
+2026-11-24T09:41:03.967Z DEBUG [notification-service] [DeliveryService] Health check passed
+2026-11-24T09:42:13.142Z INFO [report-service] [ReportRepository] Processed event successfully
+2026-11-24T09:43:22.317Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-001
+2026-11-24T09:44:31.491Z INFO [auth-service] [TokenValidator] Request completed status=204 durationMs=13
+2026-11-24T09:45:40.666Z INFO [auth-service] [TokenValidator] Database query completed durationMs=239
+2026-11-24T09:46:49.840Z INFO [notification-service] [DeliveryService] Request completed status=200 durationMs=227
+2026-11-24T09:47:59.015Z INFO [report-service] [ExportService] Database query completed durationMs=24
+2026-11-24T09:49:08.189Z INFO [notification-service] [DeliveryService] Connection returned to pool
+2026-11-24T09:50:17.364Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-002
+2026-11-24T09:51:26.538Z INFO [notification-service] [SmtpClient] Request completed status=204 durationMs=70
+2026-11-24T09:52:35.713Z TRACE [notification-service] [RetryScheduler] Health check passed
+2026-11-24T09:53:44.887Z INFO [inventory-service] [StockRepository] Request completed status=200 durationMs=54
+2026-11-24T09:54:54.062Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T09:56:03.236Z INFO [api-service] [OrderResource] Request completed status=200 durationMs=227
+2026-11-24T09:57:12.411Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-003
+2026-11-24T09:58:21.586Z DEBUG [report-service] [ReportScheduler] Request completed status=204 durationMs=214
+2026-11-24T09:59:30.760Z INFO [api-service] [HealthCheck] Request accepted status=202
+2026-11-24T10:00:39.935Z INFO [api-service] [HealthCheck] Connection returned to pool
+2026-11-24T10:01:49.109Z INFO [inventory-service] [StockRepository] Health check passed
+2026-11-24T10:02:58.284Z INFO [notification-service] [RetryScheduler] Cache hit key=order:183
+2026-11-24T10:04:07.458Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-004
+2026-11-24T10:05:16.633Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=150
+2026-11-24T10:06:25.807Z INFO [auth-service] [TokenValidator] Scheduled task completed
+2026-11-24T10:07:34.982Z INFO [notification-service] [RetryScheduler] Health check passed
+2026-11-24T10:08:44.156Z INFO [inventory-service] [ReservationService] Database query completed durationMs=221
+2026-11-24T10:09:53.331Z INFO [auth-service] [KeycloakClient] Database query completed durationMs=177
+2026-11-24T10:11:02.506Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-005
+2026-11-24T10:12:11.680Z INFO [notification-service] [RetryScheduler] Connection returned to pool
+2026-11-24T10:13:20.855Z INFO [payment-service] [TransactionService] Scheduled task completed
+2026-11-24T10:14:30.029Z INFO [notification-service] [NotificationConsumer] Connection returned to pool
+2026-11-24T10:15:39.204Z INFO [report-service] [ReportScheduler] Request completed status=204 durationMs=105
+2026-11-24T10:16:48.378Z INFO [payment-service] [TransactionService] Request completed status=200 durationMs=44
+2026-11-24T10:17:57.553Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-006
+2026-11-24T10:19:06.727Z TRACE [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T10:20:15.902Z INFO [api-service] [OrderService] Health check passed
+2026-11-24T10:21:25.076Z TRACE [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T10:22:34.251Z INFO [report-service] [ExportService] Request completed status=200 durationMs=201
+2026-11-24T10:23:43.425Z INFO [notification-service] [DeliveryService] Cache hit key=order:201
+2026-11-24T10:24:52.600Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-000
+2026-11-24T10:26:01.775Z INFO [auth-service] [SessionService] Cache hit key=order:203
+2026-11-24T10:27:10.949Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=43
+2026-11-24T10:28:20.124Z DEBUG [api-service] [OrderService] Request accepted status=202
+2026-11-24T10:29:29.298Z INFO [inventory-service] [StockRepository] Request completed status=204 durationMs=6
+2026-11-24T10:30:38.473Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T10:31:47.647Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-001
+2026-11-24T10:32:56.822Z INFO [payment-service] [PaymentResource] Cache hit key=order:209
+2026-11-24T10:34:05.996Z INFO [inventory-service] [ReservationService] Processed event successfully
+2026-11-24T10:35:15.171Z INFO [auth-service] [TokenValidator] Request completed status=204 durationMs=78
+2026-11-24T10:36:24.345Z DEBUG [payment-service] [PaymentResource] Database query completed durationMs=227
+2026-11-24T10:37:33.520Z INFO [auth-service] [SessionService] Connection returned to pool
+2026-11-24T10:38:42.694Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-002
+2026-11-24T10:39:51.869Z INFO [inventory-service] [ReservationService] Request completed status=200 durationMs=126
+2026-11-24T10:41:01.044Z INFO [api-service] [OrderService] Cache hit key=order:216
+2026-11-24T10:42:10.218Z DEBUG [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T10:43:19.393Z INFO [auth-service] [SessionService] Database query completed durationMs=66
+2026-11-24T10:44:28.567Z INFO [payment-service] [PaymentResource] Request accepted status=202
+2026-11-24T10:45:37.742Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-003
+2026-11-24T10:46:46.916Z INFO [auth-service] [KeycloakClient] Cache hit key=order:221
+2026-11-24T10:47:56.091Z INFO [report-service] [ReportScheduler] Cache hit key=order:222
+2026-11-24T10:49:05.265Z INFO [payment-service] [PaymentResource] Cache hit key=order:223
+2026-11-24T10:50:14.440Z INFO [auth-service] [KeycloakClient] Health check passed
+2026-11-24T10:51:23.614Z INFO [api-service] [HealthCheck] Request completed status=204 durationMs=13
+2026-11-24T10:52:32.789Z WARN [notification-service] [NotificationConsumer] Consumer lag exceeds 500 records incidentId=INC-24 correlationId=kafka-004
+2026-11-24T10:53:41.963Z INFO [auth-service] [KeycloakClient] Request completed status=204 durationMs=74
+2026-11-24T10:54:51.138Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T10:56:00.313Z INFO [auth-service] [KeycloakClient] Request completed status=204 durationMs=11
+2026-11-24T10:57:09.487Z INFO [auth-service] [KeycloakClient] Processed event successfully
+2026-11-24T10:58:18.662Z INFO [api-service] [HealthCheck] Request completed status=200 durationMs=6
+2026-11-24T10:59:27.836Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-005
+2026-11-24T11:00:37.011Z DEBUG [payment-service] [TransactionService] Processed event successfully
+2026-11-24T11:01:46.185Z INFO [payment-service] [PaymentResource] Request accepted status=202
+2026-11-24T11:02:55.360Z INFO [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T11:04:04.534Z DEBUG [payment-service] [PaymentGateway] Database query completed durationMs=118
+2026-11-24T11:05:13.709Z WARN [notification-service] [SmtpClient] Slow request durationMs=820
+2026-11-24T11:06:22.883Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-006
+2026-11-24T11:07:32.058Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T11:08:41.232Z INFO [api-service] [OrderResource] Processed event successfully
+2026-11-24T11:09:50.407Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T11:10:59.582Z INFO [inventory-service] [StockRepository] Request completed status=200 durationMs=104
+2026-11-24T11:12:08.756Z INFO [api-service] [OrderResource] Database query completed durationMs=124
+2026-11-24T11:13:17.931Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-000
+2026-11-24T11:14:27.105Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=91
+2026-11-24T11:15:36.280Z INFO [api-service] [HealthCheck] Cache hit key=order:246
+2026-11-24T11:16:45.454Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T11:17:54.629Z INFO [payment-service] [PaymentGateway] Request completed status=204 durationMs=127
+2026-11-24T11:19:03.803Z DEBUG [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T11:20:12.978Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-001
+2026-11-24T11:21:22.152Z INFO [notification-service] [RetryScheduler] Scheduled task completed
+2026-11-24T11:22:31.327Z INFO [api-service] [RequestFilter] Cache hit key=order:252
+2026-11-24T11:23:40.502Z INFO [payment-service] [TransactionService] Database query completed durationMs=157
+2026-11-24T11:24:49.676Z INFO [report-service] [ReportRepository] Connection returned to pool
+2026-11-24T11:25:58.851Z INFO [payment-service] [TransactionService] Connection returned to pool
+2026-11-24T11:27:08.025Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-002
+2026-11-24T11:28:17.200Z TRACE [notification-service] [RetryScheduler] Health check passed
+2026-11-24T11:29:26.374Z INFO [notification-service] [DeliveryService] Health check passed
+2026-11-24T11:30:35.549Z INFO [inventory-service] [ReservationService] Scheduled task completed
+2026-11-24T11:31:44.723Z INFO [api-service] [RequestFilter] Processed event successfully
+2026-11-24T11:32:53.898Z INFO [report-service] [ReportRepository] Cache hit key=order:261
+2026-11-24T11:34:03.072Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-003
+2026-11-24T11:35:12.247Z INFO [notification-service] [NotificationConsumer] Request accepted status=202
+2026-11-24T11:36:21.421Z INFO [payment-service] [PaymentGateway] Request completed status=204 durationMs=72
+2026-11-24T11:37:30.596Z INFO [auth-service] [KeycloakClient] Request completed status=204 durationMs=48
+2026-11-24T11:38:39.771Z INFO [auth-service] [SessionService] Scheduled task completed
+2026-11-24T11:39:48.945Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T11:40:58.120Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-004
+2026-11-24T11:42:07.294Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=5
+2026-11-24T11:43:16.469Z INFO [api-service] [OrderResource] Connection returned to pool
+2026-11-24T11:44:25.643Z TRACE [api-service] [HealthCheck] Connection returned to pool
+2026-11-24T11:45:34.818Z DEBUG [api-service] [HealthCheck] Cache hit key=order:272
+2026-11-24T11:46:43.992Z INFO [api-service] [OrderService] Request completed status=204 durationMs=114
+2026-11-24T11:47:53.167Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-005
+2026-11-24T11:49:02.341Z INFO [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T11:50:11.516Z INFO [notification-service] [RetryScheduler] Request completed status=204 durationMs=210
+2026-11-24T11:51:20.690Z INFO [payment-service] [PaymentGateway] Health check passed
+2026-11-24T11:52:29.865Z INFO [notification-service] [RetryScheduler] Connection returned to pool
+2026-11-24T11:53:39.040Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T11:54:48.214Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-006
+2026-11-24T11:55:57.389Z INFO [notification-service] [NotificationConsumer] Processed event successfully
+2026-11-24T11:57:06.563Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T11:58:15.738Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T11:59:24.912Z INFO [inventory-service] [StockRepository] Request completed status=200 durationMs=87
+2026-11-24T12:00:34.087Z INFO [api-service] [OrderResource] Scheduled task completed
+2026-11-24T12:01:43.261Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-000
+2026-11-24T12:02:52.436Z INFO [inventory-service] [StockResource] Cache hit key=order:287
+2026-11-24T12:04:01.610Z INFO [inventory-service] [StockResource] Request completed status=200 durationMs=53
+2026-11-24T12:05:10.785Z DEBUG [inventory-service] [ReservationService] Request completed status=204 durationMs=173
+2026-11-24T12:06:19.959Z INFO [notification-service] [DeliveryService] Database query completed durationMs=85
+2026-11-24T12:07:29.134Z INFO [notification-service] [NotificationConsumer] Request completed status=204 durationMs=136
+2026-11-24T12:08:38.309Z ERROR [notification-service] [NotificationConsumer] CommitFailedException: consumer group rebalance in progress incidentId=INC-24 correlationId=kafka-001
+2026-11-24T12:09:47.483Z DEBUG [payment-service] [PaymentResource] Cache hit key=order:293
+2026-11-24T12:10:56.658Z INFO [notification-service] [DeliveryService] Processed event successfully
+2026-11-24T12:12:05.832Z INFO [payment-service] [TransactionService] Cache hit key=order:295
+2026-11-24T12:13:15.007Z INFO [api-service] [HealthCheck] Processed event successfully
+2026-11-24T12:14:24.181Z INFO [api-service] [OrderResource] Health check passed
+2026-11-24T12:15:33.356Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-002
+2026-11-24T12:16:42.530Z INFO [payment-service] [TransactionService] Request completed status=204 durationMs=205
+2026-11-24T12:17:51.705Z INFO [api-service] [OrderResource] Request accepted status=202
+2026-11-24T12:19:00.879Z DEBUG [report-service] [ReportRepository] Connection returned to pool
+2026-11-24T12:20:10.054Z INFO [notification-service] [NotificationConsumer] Request accepted status=202
+2026-11-24T12:21:19.228Z DEBUG [notification-service] [RetryScheduler] Connection returned to pool
+2026-11-24T12:22:28.403Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-003
+2026-11-24T12:23:37.578Z INFO [auth-service] [TokenValidator] Request accepted status=202
+2026-11-24T12:24:46.752Z DEBUG [inventory-service] [StockRepository] Request completed status=204 durationMs=44
+2026-11-24T12:25:55.927Z INFO [api-service] [OrderResource] Database query completed durationMs=141
+2026-11-24T12:27:05.101Z INFO [payment-service] [PaymentGateway] Request completed status=204 durationMs=100
+2026-11-24T12:28:14.276Z DEBUG [report-service] [ReportScheduler] Request accepted status=202
+2026-11-24T12:29:23.450Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-004
+2026-11-24T12:30:32.625Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T12:31:41.799Z INFO [auth-service] [TokenValidator] Request accepted status=202
+2026-11-24T12:32:50.974Z INFO [report-service] [ReportRepository] Request completed status=204 durationMs=171
+2026-11-24T12:34:00.148Z DEBUG [api-service] [RequestFilter] Processed event successfully
+2026-11-24T12:35:09.323Z INFO [api-service] [OrderResource] Cache hit key=order:315
+2026-11-24T12:36:18.497Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-005
+2026-11-24T12:37:27.672Z INFO [report-service] [ExportService] Request accepted status=202
+2026-11-24T12:38:36.847Z INFO [auth-service] [SessionService] Cache hit key=order:318
+2026-11-24T12:39:46.021Z INFO [inventory-service] [StockResource] Request completed status=200 durationMs=95
+2026-11-24T12:40:55.196Z TRACE [auth-service] [SessionService] Scheduled task completed
+2026-11-24T12:42:04.370Z INFO [payment-service] [TransactionService] Database query completed durationMs=138
+2026-11-24T12:43:13.545Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-006
+2026-11-24T12:44:22.719Z INFO [auth-service] [TokenValidator] Cache hit key=order:323
+2026-11-24T12:45:31.894Z INFO [inventory-service] [StockResource] Cache hit key=order:324
+2026-11-24T12:46:41.068Z INFO [report-service] [ReportScheduler] Request completed status=204 durationMs=109
+2026-11-24T12:47:50.243Z DEBUG [report-service] [ReportScheduler] Request accepted status=202
+2026-11-24T12:48:59.417Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T12:50:08.592Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-000
+2026-11-24T12:51:17.767Z TRACE [auth-service] [KeycloakClient] Request accepted status=202
+2026-11-24T12:52:26.941Z INFO [payment-service] [PaymentGateway] Scheduled task completed
+2026-11-24T12:53:36.116Z INFO [report-service] [ReportRepository] Request completed status=204 durationMs=57
+2026-11-24T12:54:45.290Z TRACE [inventory-service] [ReservationService] Database query completed durationMs=95
+2026-11-24T12:55:54.465Z TRACE [inventory-service] [StockRepository] Request completed status=200 durationMs=188
+2026-11-24T12:57:03.639Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-001
+2026-11-24T12:58:12.814Z INFO [payment-service] [PaymentResource] Cache hit key=order:335
+2026-11-24T12:59:21.988Z DEBUG [payment-service] [PaymentResource] Database query completed durationMs=238
+2026-11-24T13:00:31.163Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T13:01:40.337Z INFO [api-service] [HealthCheck] Processed event successfully
+2026-11-24T13:02:49.512Z INFO [payment-service] [TransactionService] Database query completed durationMs=210
+2026-11-24T13:03:58.686Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-002
+2026-11-24T13:05:07.861Z DEBUG [api-service] [OrderService] Processed event successfully
+2026-11-24T13:06:17.036Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T13:07:26.210Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T13:08:35.385Z INFO [api-service] [OrderService] Scheduled task completed
+2026-11-24T13:09:44.559Z INFO [api-service] [OrderResource] Request completed status=200 durationMs=165
+2026-11-24T13:10:53.734Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-003
+2026-11-24T13:12:02.908Z INFO [payment-service] [TransactionService] Request accepted status=202
+2026-11-24T13:13:12.083Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T13:14:21.257Z INFO [auth-service] [SessionService] Cache hit key=order:9
+2026-11-24T13:15:30.432Z INFO [payment-service] [PaymentGateway] Request accepted status=202
+2026-11-24T13:16:39.606Z INFO [inventory-service] [ReservationService] Request completed status=204 durationMs=105
+2026-11-24T13:17:48.781Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-004
+2026-11-24T13:18:57.955Z DEBUG [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T13:20:07.130Z INFO [notification-service] [DeliveryService] Cache hit key=order:14
+2026-11-24T13:21:16.305Z INFO [auth-service] [SessionService] Cache hit key=order:15
+2026-11-24T13:22:25.479Z INFO [payment-service] [PaymentGateway] Health check passed
+2026-11-24T13:23:34.654Z INFO [report-service] [ReportRepository] Request accepted status=202
+2026-11-24T13:24:43.828Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-005
+2026-11-24T13:25:53.003Z WARN [payment-service] [PaymentResource] Transient upstream timeout; retry scheduled
+2026-11-24T13:27:02.177Z TRACE [inventory-service] [StockResource] Cache hit key=order:20
+2026-11-24T13:28:11.352Z INFO [report-service] [ReportRepository] Health check passed
+2026-11-24T13:29:20.526Z INFO [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T13:30:29.701Z INFO [payment-service] [PaymentResource] Health check passed
+2026-11-24T13:31:38.875Z WARN [notification-service] [NotificationConsumer] Partition revoked; uncommitted records will be replayed incidentId=INC-24 correlationId=kafka-006
+2026-11-24T13:32:48.050Z INFO [auth-service] [TokenValidator] Request completed status=204 durationMs=195
+2026-11-24T13:33:57.224Z INFO [payment-service] [TransactionService] Processed event successfully
+2026-11-24T13:35:06.399Z INFO [report-service] [ExportService] Request completed status=204 durationMs=14
+2026-11-24T13:36:15.574Z INFO [payment-service] [PaymentResource] Cache hit key=order:28
+2026-11-24T13:37:24.748Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T13:38:33.923Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-000
+2026-11-24T13:39:43.097Z DEBUG [report-service] [ReportRepository] Request completed status=200 durationMs=77
+2026-11-24T13:40:52.272Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T13:42:01.446Z DEBUG [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T13:43:10.621Z INFO [auth-service] [SessionService] Cache hit key=order:34
+2026-11-24T13:44:19.795Z TRACE [inventory-service] [ReservationService] Request completed status=200 durationMs=13
+2026-11-24T13:45:28.970Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-001
+2026-11-24T13:46:38.144Z INFO [notification-service] [NotificationConsumer] Request accepted status=202
+2026-11-24T13:47:47.319Z INFO [report-service] [ReportRepository] Request completed status=204 durationMs=73
+2026-11-24T13:48:56.493Z DEBUG [api-service] [OrderService] Request completed status=200 durationMs=145
+2026-11-24T13:50:05.668Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T13:51:14.843Z INFO [notification-service] [NotificationConsumer] Request completed status=204 durationMs=176
+2026-11-24T13:52:24.017Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-002
+2026-11-24T13:53:33.192Z INFO [auth-service] [TokenValidator] Database query completed durationMs=235
+2026-11-24T13:54:42.366Z INFO [auth-service] [KeycloakClient] Processed event successfully
+2026-11-24T13:55:51.541Z INFO [report-service] [ReportScheduler] Cache hit key=order:45
+2026-11-24T13:57:00.715Z INFO [notification-service] [RetryScheduler] Request completed status=204 durationMs=235
+2026-11-24T13:58:09.890Z ERROR [notification-service] [DeliveryService] OptimisticLockException: concurrent update; operation rolled back
+2026-11-24T13:59:19.064Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-003
+2026-11-24T14:00:28.239Z INFO [api-service] [OrderResource] Processed event successfully
+2026-11-24T14:01:37.413Z DEBUG [api-service] [OrderService] Scheduled task completed
+2026-11-24T14:02:46.588Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=41
+2026-11-24T14:03:55.763Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=198
+2026-11-24T14:05:04.937Z INFO [auth-service] [SessionService] Cache hit key=order:53
+2026-11-24T14:06:14.112Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-004
+2026-11-24T14:07:23.286Z INFO [report-service] [ReportRepository] Connection returned to pool
+2026-11-24T14:08:32.461Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T14:09:41.635Z INFO [inventory-service] [StockResource] Cache hit key=order:57
+2026-11-24T14:10:50.810Z TRACE [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T14:11:59.984Z WARN [report-service] [ExportService] Transient upstream timeout; retry scheduled
+2026-11-24T14:13:09.159Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-005
+2026-11-24T14:14:18.333Z INFO [inventory-service] [StockResource] Request completed status=200 durationMs=158
+2026-11-24T14:15:27.508Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T14:16:36.682Z INFO [report-service] [ExportService] Request completed status=204 durationMs=167
+2026-11-24T14:17:45.857Z INFO [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T14:18:55.032Z INFO [api-service] [OrderResource] Scheduled task completed
+2026-11-24T14:20:04.206Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-006
+2026-11-24T14:21:13.381Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=201
+2026-11-24T14:22:22.555Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=159
+2026-11-24T14:23:31.730Z INFO [api-service] [OrderResource] Connection returned to pool
+2026-11-24T14:24:40.904Z INFO [report-service] [ExportService] Request completed status=204 durationMs=37
+2026-11-24T14:25:50.079Z INFO [inventory-service] [StockRepository] Request completed status=200 durationMs=48
+2026-11-24T14:26:59.253Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-000
+2026-11-24T14:28:08.428Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T14:29:17.602Z INFO [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T14:30:26.777Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T14:31:35.951Z TRACE [auth-service] [SessionService] Scheduled task completed
+2026-11-24T14:32:45.126Z DEBUG [inventory-service] [StockResource] Request accepted status=202
+2026-11-24T14:33:54.301Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-001
+2026-11-24T14:35:03.475Z INFO [report-service] [ReportScheduler] Database query completed durationMs=189
+2026-11-24T14:36:12.650Z INFO [inventory-service] [StockRepository] Health check passed
+2026-11-24T14:37:21.824Z INFO [notification-service] [SmtpClient] Database query completed durationMs=6
+2026-11-24T14:38:30.999Z DEBUG [inventory-service] [StockRepository] Request completed status=204 durationMs=209
+2026-11-24T14:39:40.173Z INFO [api-service] [HealthCheck] Connection returned to pool
+2026-11-24T14:40:49.348Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-002
+2026-11-24T14:41:58.522Z INFO [auth-service] [KeycloakClient] Request completed status=204 durationMs=212
+2026-11-24T14:43:07.697Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=170
+2026-11-24T14:44:16.871Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=173
+2026-11-24T14:45:26.046Z INFO [auth-service] [SessionService] Health check passed
+2026-11-24T14:46:35.220Z ERROR [api-service] [HealthCheck] Upstream request failed status=502; retry scheduled
+2026-11-24T14:47:44.395Z ERROR [notification-service] [NotificationConsumer] Duplicate delivery suppressed by idempotency key incidentId=INC-24 correlationId=kafka-003
+2026-11-24T14:48:53.570Z INFO [inventory-service] [ReservationService] Request completed status=200 durationMs=26
+2026-11-24T14:50:02.744Z INFO [payment-service] [PaymentGateway] Scheduled task completed
+2026-11-24T14:51:11.919Z DEBUG [api-service] [HealthCheck] Health check passed
+2026-11-24T14:52:21.093Z INFO [inventory-service] [StockResource] Database query completed durationMs=87
+2026-11-24T14:53:30.268Z INFO [notification-service] [NotificationConsumer] Consumer group stabilized; lag decreasing incidentId=INC-24
+2026-11-24T14:54:39.442Z INFO [api-service] [RequestFilter] Request completed status=204 durationMs=25
+2026-11-24T14:55:48.617Z INFO [inventory-service] [ReservationService] Database query completed durationMs=112
+2026-11-24T14:56:57.791Z INFO [auth-service] [KeycloakClient] Request accepted status=202
+2026-11-24T14:58:06.966Z INFO [notification-service] [DeliveryService] Connection returned to pool
+2026-11-24T14:59:16.140Z INFO [notification-service] [SmtpClient] Cache hit key=order:100
+2026-11-24T15:00:25.315Z INFO [api-service] [RequestFilter] Health check passed
+2026-11-24T15:01:34.489Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T15:02:43.664Z INFO [auth-service] [SessionService] Cache hit key=order:103
+2026-11-24T15:03:52.839Z DEBUG [payment-service] [PaymentGateway] Database query completed durationMs=79
+2026-11-24T15:05:02.013Z INFO [auth-service] [SessionService] Request completed status=200 durationMs=32
+2026-11-24T15:06:11.188Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=216
+2026-11-24T15:07:20.362Z INFO [notification-service] [SmtpClient] Request accepted status=202
+2026-11-24T15:08:29.537Z DEBUG [report-service] [ReportRepository] Request completed status=200 durationMs=168
+2026-11-24T15:09:38.711Z INFO [notification-service] [DeliveryService] Connection returned to pool
+2026-11-24T15:10:47.886Z INFO [auth-service] [KeycloakClient] Scheduled task completed
+2026-11-24T15:11:57.060Z DEBUG [report-service] [ReportScheduler] Database query completed durationMs=147
+2026-11-24T15:13:06.235Z INFO [report-service] [ExportService] Request completed status=204 durationMs=7
+2026-11-24T15:14:15.409Z DEBUG [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T15:15:24.584Z DEBUG [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T15:16:33.759Z DEBUG [report-service] [ExportService] Scheduled task completed
+2026-11-24T15:17:42.933Z DEBUG [auth-service] [TokenValidator] Database query completed durationMs=183
+2026-11-24T15:18:52.108Z INFO [payment-service] [TransactionService] Scheduled task completed
+2026-11-24T15:20:01.282Z INFO [inventory-service] [StockResource] Database query completed durationMs=58
+2026-11-24T15:21:10.457Z INFO [auth-service] [KeycloakClient] Request accepted status=202
+2026-11-24T15:22:19.631Z DEBUG [api-service] [OrderResource] Connection returned to pool
+2026-11-24T15:23:28.806Z DEBUG [api-service] [HealthCheck] Processed event successfully
+2026-11-24T15:24:37.980Z INFO [payment-service] [PaymentGateway] Request completed status=204 durationMs=82
+2026-11-24T15:25:47.155Z DEBUG [payment-service] [PaymentResource] Health check passed
+2026-11-24T15:26:56.329Z ERROR [auth-service] [SessionService] Invalid request payload status=422
+2026-11-24T15:28:05.504Z INFO [inventory-service] [StockRepository] Request completed status=204 durationMs=32
+2026-11-24T15:29:14.678Z TRACE [api-service] [OrderService] Health check passed
+2026-11-24T15:30:23.853Z INFO [inventory-service] [StockResource] Database query completed durationMs=8
+2026-11-24T15:31:33.028Z INFO [auth-service] [KeycloakClient] Cache hit key=order:128
+2026-11-24T15:32:42.202Z INFO [notification-service] [SmtpClient] Request completed status=204 durationMs=84
+2026-11-24T15:33:51.377Z INFO [inventory-service] [ReservationService] Processed event successfully
+2026-11-24T15:35:00.551Z INFO [payment-service] [PaymentResource] Request completed status=204 durationMs=134
+2026-11-24T15:36:09.726Z INFO [api-service] [OrderResource] Request completed status=204 durationMs=84
+2026-11-24T15:37:18.900Z TRACE [payment-service] [PaymentResource] Database query completed durationMs=149
+2026-11-24T15:38:28.075Z INFO [notification-service] [SmtpClient] Request accepted status=202
+2026-11-24T15:39:37.249Z INFO [inventory-service] [StockResource] Connection returned to pool
+2026-11-24T15:40:46.424Z INFO [report-service] [ReportScheduler] Request completed status=200 durationMs=25
+2026-11-24T15:41:55.598Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T15:43:04.773Z INFO [payment-service] [PaymentGateway] Cache hit key=order:138
+2026-11-24T15:44:13.947Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T15:45:23.122Z DEBUG [notification-service] [NotificationConsumer] Connection returned to pool
+2026-11-24T15:46:32.297Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T15:47:41.471Z INFO [notification-service] [SmtpClient] Database query completed durationMs=236
+2026-11-24T15:48:50.646Z INFO [payment-service] [PaymentGateway] Request accepted status=202
+2026-11-24T15:49:59.820Z INFO [payment-service] [PaymentGateway] Health check passed
+2026-11-24T15:51:08.995Z INFO [api-service] [OrderService] Processed event successfully
+2026-11-24T15:52:18.169Z INFO [payment-service] [TransactionService] Request completed status=204 durationMs=29
+2026-11-24T15:53:27.344Z DEBUG [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T15:54:36.518Z DEBUG [report-service] [ReportScheduler] Request completed status=204 durationMs=121
+2026-11-24T15:55:45.693Z INFO [inventory-service] [ReservationService] Cache hit key=order:149
+2026-11-24T15:56:54.867Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T15:58:04.042Z INFO [report-service] [ExportService] Scheduled task completed
+2026-11-24T15:59:13.216Z INFO [payment-service] [TransactionService] Processed event successfully
+2026-11-24T16:00:22.391Z INFO [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T16:01:31.566Z INFO [auth-service] [SessionService] Request completed status=204 durationMs=27
+2026-11-24T16:02:40.740Z INFO [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T16:03:49.915Z INFO [auth-service] [TokenValidator] Scheduled task completed
+2026-11-24T16:04:59.089Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T16:06:08.264Z INFO [notification-service] [NotificationConsumer] Processed event successfully
+2026-11-24T16:07:17.438Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T16:08:26.613Z INFO [notification-service] [RetryScheduler] Database query completed durationMs=238
+2026-11-24T16:09:35.787Z WARN [inventory-service] [ReservationService] Slow request durationMs=820
+2026-11-24T16:10:44.962Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T16:11:54.136Z INFO [payment-service] [PaymentResource] Request completed status=204 durationMs=16
+2026-11-24T16:13:03.311Z INFO [api-service] [OrderService] Database query completed durationMs=224
+2026-11-24T16:14:12.485Z INFO [api-service] [OrderResource] Scheduled task completed
+2026-11-24T16:15:21.660Z INFO [payment-service] [TransactionService] Scheduled task completed
+2026-11-24T16:16:30.835Z INFO [auth-service] [TokenValidator] Connection returned to pool
+2026-11-24T16:17:40.009Z DEBUG [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T16:18:49.184Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T16:19:58.358Z INFO [api-service] [RequestFilter] Processed event successfully
+2026-11-24T16:21:07.533Z INFO [inventory-service] [ReservationService] Processed event successfully
+2026-11-24T16:22:16.707Z DEBUG [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T16:23:25.882Z INFO [notification-service] [DeliveryService] Request completed status=204 durationMs=212
+2026-11-24T16:24:35.056Z INFO [inventory-service] [StockRepository] Processed event successfully
+2026-11-24T16:25:44.231Z INFO [auth-service] [TokenValidator] Cache hit key=order:175
+2026-11-24T16:26:53.405Z INFO [auth-service] [KeycloakClient] Request completed status=204 durationMs=150
+2026-11-24T16:28:02.580Z WARN [payment-service] [PaymentResource] Cache miss; fallback to database
+2026-11-24T16:29:11.755Z WARN [api-service] [HealthCheck] Cache miss; fallback to database
+2026-11-24T16:30:20.929Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T16:31:30.104Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T16:32:39.278Z DEBUG [report-service] [ExportService] Database query completed durationMs=159
+2026-11-24T16:33:48.453Z INFO [api-service] [OrderService] Request completed status=200 durationMs=123
+2026-11-24T16:34:57.627Z DEBUG [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T16:36:06.802Z INFO [payment-service] [PaymentGateway] Request completed status=200 durationMs=180
+2026-11-24T16:37:15.976Z INFO [auth-service] [SessionService] Database query completed durationMs=18
+2026-11-24T16:38:25.151Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=171
+2026-11-24T16:39:34.325Z INFO [payment-service] [TransactionService] Database query completed durationMs=127
+2026-11-24T16:40:43.500Z INFO [api-service] [OrderResource] Database query completed durationMs=67
+2026-11-24T16:41:52.674Z INFO [notification-service] [RetryScheduler] Database query completed durationMs=6
+2026-11-24T16:43:01.849Z INFO [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T16:44:11.024Z DEBUG [inventory-service] [StockRepository] Database query completed durationMs=203
+2026-11-24T16:45:20.198Z INFO [report-service] [ReportScheduler] Request completed status=204 durationMs=223
+2026-11-24T16:46:29.373Z WARN [api-service] [OrderService] Transient upstream timeout; retry scheduled
+2026-11-24T16:47:38.547Z DEBUG [inventory-service] [StockRepository] Cache hit key=order:194
+2026-11-24T16:48:47.722Z INFO [inventory-service] [ReservationService] Cache hit key=order:195
+2026-11-24T16:49:56.896Z INFO [report-service] [ReportRepository] Database query completed durationMs=196
+2026-11-24T16:51:06.071Z INFO [api-service] [RequestFilter] Scheduled task completed
+2026-11-24T16:52:15.245Z INFO [payment-service] [PaymentGateway] Request completed status=204 durationMs=62
+2026-11-24T16:53:24.420Z INFO [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T16:54:33.594Z INFO [notification-service] [DeliveryService] Connection returned to pool
+2026-11-24T16:55:42.769Z WARN [report-service] [ReportRepository] Cache miss; fallback to database
+2026-11-24T16:56:51.943Z DEBUG [inventory-service] [ReservationService] Database query completed durationMs=88
+2026-11-24T16:58:01.118Z DEBUG [payment-service] [PaymentGateway] Database query completed durationMs=170
+2026-11-24T16:59:10.293Z INFO [auth-service] [KeycloakClient] Cache hit key=order:204
+2026-11-24T17:00:19.467Z DEBUG [report-service] [ExportService] Request completed status=204 durationMs=89
+2026-11-24T17:01:28.642Z ERROR [report-service] [ExportService] Invalid request payload status=422
+2026-11-24T17:02:37.816Z DEBUG [report-service] [ReportScheduler] Request completed status=200 durationMs=108
+2026-11-24T17:03:46.991Z INFO [api-service] [RequestFilter] Request accepted status=202
+2026-11-24T17:04:56.165Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=9
+2026-11-24T17:06:05.340Z INFO [auth-service] [TokenValidator] Cache hit key=order:210
+2026-11-24T17:07:14.514Z INFO [report-service] [ReportScheduler] Health check passed
+2026-11-24T17:08:23.689Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T17:09:32.863Z INFO [api-service] [OrderResource] Connection returned to pool
+2026-11-24T17:10:42.038Z TRACE [api-service] [HealthCheck] Database query completed durationMs=199
+2026-11-24T17:11:51.212Z DEBUG [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T17:13:00.387Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=100
+2026-11-24T17:14:09.562Z ERROR [inventory-service] [StockRepository] Upstream request failed status=502; retry scheduled
+2026-11-24T17:15:18.736Z INFO [notification-service] [DeliveryService] Cache hit key=order:218
+2026-11-24T17:16:27.911Z INFO [inventory-service] [StockResource] Health check passed
+2026-11-24T17:17:37.085Z INFO [auth-service] [KeycloakClient] Health check passed
+2026-11-24T17:18:46.260Z INFO [inventory-service] [ReservationService] Request completed status=200 durationMs=21
+2026-11-24T17:19:55.434Z DEBUG [api-service] [OrderService] Request completed status=200 durationMs=232
+2026-11-24T17:21:04.609Z INFO [inventory-service] [StockResource] Request completed status=200 durationMs=12
+2026-11-24T17:22:13.783Z INFO [report-service] [ReportRepository] Request accepted status=202
+2026-11-24T17:23:22.958Z INFO [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T17:24:32.132Z DEBUG [inventory-service] [StockRepository] Health check passed
+2026-11-24T17:25:41.307Z INFO [notification-service] [NotificationConsumer] Connection returned to pool
+2026-11-24T17:26:50.481Z TRACE [auth-service] [SessionService] Request accepted status=202
+2026-11-24T17:27:59.656Z INFO [report-service] [ReportRepository] Health check passed
+2026-11-24T17:29:08.831Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T17:30:18.005Z INFO [payment-service] [TransactionService] Request completed status=204 durationMs=13
+2026-11-24T17:31:27.180Z INFO [inventory-service] [ReservationService] Scheduled task completed
+2026-11-24T17:32:36.354Z INFO [api-service] [OrderService] Connection returned to pool
+2026-11-24T17:33:45.529Z INFO [notification-service] [SmtpClient] Request completed status=200 durationMs=187
+2026-11-24T17:34:54.703Z INFO [auth-service] [TokenValidator] Health check passed
+2026-11-24T17:36:03.878Z INFO [auth-service] [SessionService] Request completed status=204 durationMs=216
+2026-11-24T17:37:13.052Z INFO [inventory-service] [StockResource] Request completed status=200 durationMs=89
+2026-11-24T17:38:22.227Z INFO [report-service] [ReportScheduler] Cache hit key=order:238
+2026-11-24T17:39:31.401Z INFO [report-service] [ExportService] Request completed status=204 durationMs=41
+2026-11-24T17:40:40.576Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T17:41:49.751Z INFO [report-service] [ReportScheduler] Request completed status=200 durationMs=123
+2026-11-24T17:42:58.925Z INFO [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T17:44:08.100Z DEBUG [notification-service] [NotificationConsumer] Health check passed
+2026-11-24T17:45:17.274Z DEBUG [auth-service] [TokenValidator] Health check passed
+2026-11-24T17:46:26.449Z INFO [api-service] [RequestFilter] Cache hit key=order:245
+2026-11-24T17:47:35.623Z INFO [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T17:48:44.798Z INFO [api-service] [OrderResource] Cache hit key=order:247
+2026-11-24T17:49:53.972Z INFO [api-service] [OrderResource] Health check passed
+2026-11-24T17:51:03.147Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T17:52:12.321Z INFO [notification-service] [DeliveryService] Request completed status=200 durationMs=37
+2026-11-24T17:53:21.496Z DEBUG [api-service] [HealthCheck] Request completed status=200 durationMs=228
+2026-11-24T17:54:30.670Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T17:55:39.845Z INFO [api-service] [OrderService] Connection returned to pool
+2026-11-24T17:56:49.020Z INFO [notification-service] [SmtpClient] Database query completed durationMs=136
+2026-11-24T17:57:58.194Z INFO [inventory-service] [StockRepository] Processed event successfully
+2026-11-24T17:59:07.369Z INFO [report-service] [ReportScheduler] Connection returned to pool
+2026-11-24T18:00:16.543Z INFO [api-service] [OrderService] Request completed status=200 durationMs=145
+2026-11-24T18:01:25.718Z INFO [notification-service] [SmtpClient] Request completed status=204 durationMs=27
+2026-11-24T18:02:34.892Z DEBUG [auth-service] [KeycloakClient] Request completed status=204 durationMs=132
+2026-11-24T18:03:44.067Z DEBUG [notification-service] [DeliveryService] Cache hit key=order:260
+2026-11-24T18:04:53.241Z INFO [api-service] [OrderResource] Processed event successfully
+2026-11-24T18:06:02.416Z INFO [inventory-service] [StockRepository] Request completed status=200 durationMs=16
+2026-11-24T18:07:11.590Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T18:08:20.765Z DEBUG [payment-service] [TransactionService] Connection returned to pool
+2026-11-24T18:09:29.939Z TRACE [api-service] [RequestFilter] Processed event successfully
+2026-11-24T18:10:39.114Z INFO [api-service] [HealthCheck] Health check passed
+2026-11-24T18:11:48.289Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T18:12:57.463Z INFO [notification-service] [RetryScheduler] Health check passed
+2026-11-24T18:14:06.638Z INFO [notification-service] [NotificationConsumer] Scheduled task completed
+2026-11-24T18:15:15.812Z DEBUG [notification-service] [DeliveryService] Health check passed
+2026-11-24T18:16:24.987Z INFO [auth-service] [KeycloakClient] Scheduled task completed
+2026-11-24T18:17:34.161Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T18:18:43.336Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T18:19:52.510Z INFO [notification-service] [RetryScheduler] Request completed status=200 durationMs=74
+2026-11-24T18:21:01.685Z DEBUG [notification-service] [NotificationConsumer] Connection returned to pool
+2026-11-24T18:22:10.859Z INFO [notification-service] [RetryScheduler] Database query completed durationMs=157
+2026-11-24T18:23:20.034Z INFO [notification-service] [SmtpClient] Request completed status=204 durationMs=221
+2026-11-24T18:24:29.208Z INFO [notification-service] [NotificationConsumer] Request completed status=204 durationMs=128
+2026-11-24T18:25:38.383Z DEBUG [notification-service] [DeliveryService] Database query completed durationMs=6
+2026-11-24T18:26:47.558Z INFO [report-service] [ReportRepository] Cache hit key=order:280
+2026-11-24T18:27:56.732Z INFO [payment-service] [PaymentGateway] Processed event successfully
+2026-11-24T18:29:05.907Z INFO [auth-service] [TokenValidator] Request completed status=200 durationMs=13
+2026-11-24T18:30:15.081Z DEBUG [inventory-service] [ReservationService] Request completed status=200 durationMs=111
+2026-11-24T18:31:24.256Z INFO [auth-service] [KeycloakClient] Health check passed
+2026-11-24T18:32:33.430Z INFO [inventory-service] [StockResource] Request completed status=200 durationMs=180
+2026-11-24T18:33:42.605Z TRACE [report-service] [ReportRepository] Processed event successfully
+2026-11-24T18:34:51.779Z INFO [payment-service] [PaymentResource] Health check passed
+2026-11-24T18:36:00.954Z INFO [inventory-service] [ReservationService] Connection returned to pool
+2026-11-24T18:37:10.128Z INFO [auth-service] [SessionService] Connection returned to pool
+2026-11-24T18:38:19.303Z INFO [notification-service] [DeliveryService] Request accepted status=202
+2026-11-24T18:39:28.477Z INFO [inventory-service] [ReservationService] Health check passed
+2026-11-24T18:40:37.652Z INFO [report-service] [ReportRepository] Database query completed durationMs=112
+2026-11-24T18:41:46.827Z TRACE [payment-service] [TransactionService] Request completed status=204 durationMs=150
+2026-11-24T18:42:56.001Z INFO [notification-service] [NotificationConsumer] Request accepted status=202
+2026-11-24T18:44:05.176Z DEBUG [api-service] [OrderService] Health check passed
+2026-11-24T18:45:14.350Z INFO [payment-service] [PaymentGateway] Request accepted status=202
+2026-11-24T18:46:23.525Z INFO [notification-service] [NotificationConsumer] Cache hit key=order:297
+2026-11-24T18:47:32.699Z INFO [payment-service] [PaymentResource] Connection returned to pool
+2026-11-24T18:48:41.874Z INFO [auth-service] [SessionService] Cache hit key=order:299
+2026-11-24T18:49:51.048Z INFO [payment-service] [PaymentGateway] Scheduled task completed
+2026-11-24T18:51:00.223Z INFO [api-service] [RequestFilter] Connection returned to pool
+2026-11-24T18:52:09.397Z DEBUG [auth-service] [SessionService] Connection returned to pool
+2026-11-24T18:53:18.572Z DEBUG [auth-service] [SessionService] Database query completed durationMs=118
+2026-11-24T18:54:27.746Z DEBUG [auth-service] [KeycloakClient] Health check passed
+2026-11-24T18:55:36.921Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T18:56:46.096Z INFO [api-service] [RequestFilter] Health check passed
+2026-11-24T18:57:55.270Z INFO [notification-service] [DeliveryService] Cache hit key=order:307
+2026-11-24T18:59:04.445Z INFO [report-service] [ReportScheduler] Request completed status=204 durationMs=36
+2026-11-24T19:00:13.619Z INFO [inventory-service] [StockRepository] Request completed status=200 durationMs=77
+2026-11-24T19:01:22.794Z INFO [notification-service] [NotificationConsumer] Cache hit key=order:310
+2026-11-24T19:02:31.968Z INFO [auth-service] [SessionService] Request accepted status=202
+2026-11-24T19:03:41.143Z INFO [report-service] [ReportRepository] Request completed status=204 durationMs=218
+2026-11-24T19:04:50.317Z INFO [auth-service] [KeycloakClient] Processed event successfully
+2026-11-24T19:05:59.492Z DEBUG [payment-service] [PaymentResource] Cache hit key=order:314
+2026-11-24T19:07:08.666Z DEBUG [payment-service] [PaymentGateway] Request completed status=200 durationMs=40
+2026-11-24T19:08:17.841Z INFO [payment-service] [PaymentGateway] Processed event successfully
+2026-11-24T19:09:27.016Z INFO [notification-service] [RetryScheduler] Processed event successfully
+2026-11-24T19:10:36.190Z DEBUG [report-service] [ExportService] Processed event successfully
+2026-11-24T19:11:45.365Z INFO [notification-service] [NotificationConsumer] Request accepted status=202
+2026-11-24T19:12:54.539Z INFO [notification-service] [DeliveryService] Processed event successfully
+2026-11-24T19:14:03.714Z INFO [auth-service] [SessionService] Request accepted status=202
+2026-11-24T19:15:12.888Z INFO [notification-service] [RetryScheduler] Processed event successfully
+2026-11-24T19:16:22.063Z TRACE [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T19:17:31.237Z TRACE [notification-service] [DeliveryService] Processed event successfully
+2026-11-24T19:18:40.412Z WARN [report-service] [ExportService] Cache miss; fallback to database
+2026-11-24T19:19:49.586Z WARN [inventory-service] [StockRepository] Queue depth above baseline
+2026-11-24T19:20:58.761Z INFO [payment-service] [TransactionService] Connection returned to pool
+2026-11-24T19:22:07.935Z INFO [api-service] [OrderResource] Health check passed
+2026-11-24T19:23:17.110Z INFO [api-service] [HealthCheck] Cache hit key=order:329
+2026-11-24T19:24:26.285Z INFO [payment-service] [PaymentResource] Cache hit key=order:330
+2026-11-24T19:25:35.459Z DEBUG [auth-service] [TokenValidator] Database query completed durationMs=53
+2026-11-24T19:26:44.634Z INFO [api-service] [RequestFilter] Connection returned to pool
+2026-11-24T19:27:53.808Z WARN [report-service] [ReportScheduler] Queue depth above baseline
+2026-11-24T19:29:02.983Z INFO [payment-service] [TransactionService] Request completed status=200 durationMs=235
+2026-11-24T19:30:12.157Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T19:31:21.332Z INFO [inventory-service] [StockRepository] Request accepted status=202
+2026-11-24T19:32:30.506Z DEBUG [payment-service] [PaymentGateway] Health check passed
+2026-11-24T19:33:39.681Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T19:34:48.855Z INFO [inventory-service] [StockRepository] Scheduled task completed
+2026-11-24T19:35:58.030Z DEBUG [inventory-service] [StockResource] Health check passed
+2026-11-24T19:37:07.204Z INFO [notification-service] [RetryScheduler] Request completed status=204 durationMs=88
+2026-11-24T19:38:16.379Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T19:39:25.554Z INFO [payment-service] [PaymentGateway] Connection returned to pool
+2026-11-24T19:40:34.728Z INFO [auth-service] [TokenValidator] Scheduled task completed
+2026-11-24T19:41:43.903Z INFO [auth-service] [KeycloakClient] Database query completed durationMs=216
+2026-11-24T19:42:53.077Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T19:44:02.252Z INFO [api-service] [RequestFilter] Database query completed durationMs=166
+2026-11-24T19:45:11.426Z INFO [report-service] [ReportRepository] Database query completed durationMs=109
+2026-11-24T19:46:20.601Z DEBUG [notification-service] [DeliveryService] Cache hit key=order:9
+2026-11-24T19:47:29.775Z INFO [api-service] [OrderService] Health check passed
+2026-11-24T19:48:38.950Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T19:49:48.124Z INFO [payment-service] [TransactionService] Health check passed
+2026-11-24T19:50:57.299Z INFO [auth-service] [SessionService] Database query completed durationMs=44
+2026-11-24T19:52:06.473Z INFO [auth-service] [TokenValidator] Connection returned to pool
+2026-11-24T19:53:15.648Z INFO [report-service] [ReportScheduler] Request completed status=200 durationMs=72
+2026-11-24T19:54:24.823Z INFO [payment-service] [PaymentGateway] Request accepted status=202
+2026-11-24T19:55:33.997Z INFO [payment-service] [PaymentGateway] Health check passed
+2026-11-24T19:56:43.172Z DEBUG [notification-service] [SmtpClient] Processed event successfully
+2026-11-24T19:57:52.346Z DEBUG [payment-service] [PaymentGateway] Database query completed durationMs=72
+2026-11-24T19:59:01.521Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T20:00:10.695Z DEBUG [auth-service] [KeycloakClient] Request completed status=200 durationMs=38
+2026-11-24T20:01:19.870Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T20:02:29.044Z INFO [payment-service] [PaymentResource] Processed event successfully
+2026-11-24T20:03:38.219Z DEBUG [notification-service] [SmtpClient] Request completed status=204 durationMs=160
+2026-11-24T20:04:47.393Z DEBUG [report-service] [ExportService] Request completed status=204 durationMs=182
+2026-11-24T20:05:56.568Z INFO [api-service] [HealthCheck] Health check passed
+2026-11-24T20:07:05.742Z INFO [notification-service] [NotificationConsumer] Database query completed durationMs=179
+2026-11-24T20:08:14.917Z DEBUG [payment-service] [PaymentResource] Request completed status=204 durationMs=198
+2026-11-24T20:09:24.092Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=193
+2026-11-24T20:10:33.266Z INFO [api-service] [OrderResource] Processed event successfully
+2026-11-24T20:11:42.441Z INFO [notification-service] [RetryScheduler] Processed event successfully
+2026-11-24T20:12:51.615Z DEBUG [inventory-service] [ReservationService] Health check passed
+2026-11-24T20:14:00.790Z INFO [api-service] [HealthCheck] Request completed status=200 durationMs=53
+2026-11-24T20:15:09.964Z DEBUG [api-service] [RequestFilter] Request completed status=204 durationMs=154
+2026-11-24T20:16:19.139Z INFO [api-service] [HealthCheck] Database query completed durationMs=14
+2026-11-24T20:17:28.313Z INFO [api-service] [OrderService] Health check passed
+2026-11-24T20:18:37.488Z INFO [api-service] [OrderResource] Cache hit key=order:37
+2026-11-24T20:19:46.662Z INFO [report-service] [ReportRepository] Processed event successfully
+2026-11-24T20:20:55.837Z TRACE [report-service] [ReportRepository] Request accepted status=202
+2026-11-24T20:22:05.012Z INFO [notification-service] [SmtpClient] Health check passed
+2026-11-24T20:23:14.186Z INFO [auth-service] [TokenValidator] Cache hit key=order:41
+2026-11-24T20:24:23.361Z WARN [notification-service] [NotificationConsumer] Transient upstream timeout; retry scheduled
+2026-11-24T20:25:32.535Z INFO [auth-service] [SessionService] Processed event successfully
+2026-11-24T20:26:41.710Z INFO [report-service] [ReportScheduler] Request accepted status=202
+2026-11-24T20:27:50.884Z INFO [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T20:29:00.059Z INFO [payment-service] [PaymentResource] Request completed status=204 durationMs=37
+2026-11-24T20:30:09.233Z INFO [inventory-service] [StockRepository] Request completed status=204 durationMs=187
+2026-11-24T20:31:18.408Z INFO [api-service] [RequestFilter] Health check passed
+2026-11-24T20:32:27.582Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=178
+2026-11-24T20:33:36.757Z INFO [inventory-service] [StockResource] Database query completed durationMs=221
+2026-11-24T20:34:45.931Z DEBUG [inventory-service] [StockResource] Connection returned to pool
+2026-11-24T20:35:55.106Z INFO [payment-service] [PaymentResource] Connection returned to pool
+2026-11-24T20:37:04.281Z INFO [api-service] [HealthCheck] Health check passed
+2026-11-24T20:38:13.455Z INFO [notification-service] [DeliveryService] Health check passed
+2026-11-24T20:39:22.630Z INFO [notification-service] [NotificationConsumer] Cache hit key=order:55
+2026-11-24T20:40:31.804Z INFO [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T20:41:40.979Z DEBUG [inventory-service] [StockRepository] Database query completed durationMs=196
+2026-11-24T20:42:50.153Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T20:43:59.328Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T20:45:08.502Z INFO [api-service] [OrderService] Cache hit key=order:60
+2026-11-24T20:46:17.677Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=215
+2026-11-24T20:47:26.851Z INFO [api-service] [HealthCheck] Processed event successfully
+2026-11-24T20:48:36.026Z INFO [auth-service] [SessionService] Database query completed durationMs=162
+2026-11-24T20:49:45.200Z DEBUG [auth-service] [TokenValidator] Request completed status=204 durationMs=199
+2026-11-24T20:50:54.375Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T20:52:03.550Z INFO [auth-service] [KeycloakClient] Request completed status=204 durationMs=142
+2026-11-24T20:53:12.724Z ERROR [api-service] [RequestFilter] Upstream request failed status=502; retry scheduled
+2026-11-24T20:54:21.899Z INFO [payment-service] [PaymentGateway] Request completed status=200 durationMs=11
+2026-11-24T20:55:31.073Z DEBUG [notification-service] [RetryScheduler] Processed event successfully
+2026-11-24T20:56:40.248Z INFO [inventory-service] [StockResource] Scheduled task completed
+2026-11-24T20:57:49.422Z INFO [api-service] [HealthCheck] Request completed status=204 durationMs=149
+2026-11-24T20:58:58.597Z INFO [inventory-service] [StockRepository] Processed event successfully
+2026-11-24T21:00:07.771Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T21:01:16.946Z DEBUG [report-service] [ReportRepository] Database query completed durationMs=85
+2026-11-24T21:02:26.120Z INFO [api-service] [RequestFilter] Processed event successfully
+2026-11-24T21:03:35.295Z DEBUG [payment-service] [PaymentGateway] Request completed status=200 durationMs=198
+2026-11-24T21:04:44.469Z INFO [report-service] [ReportRepository] Scheduled task completed
+2026-11-24T21:05:53.644Z INFO [payment-service] [PaymentGateway] Cache hit key=order:78
+2026-11-24T21:07:02.819Z INFO [notification-service] [RetryScheduler] Health check passed
+2026-11-24T21:08:11.993Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=140
+2026-11-24T21:09:21.168Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T21:10:30.342Z INFO [auth-service] [KeycloakClient] Connection returned to pool
+2026-11-24T21:11:39.517Z INFO [api-service] [OrderService] Scheduled task completed
+2026-11-24T21:12:48.691Z DEBUG [auth-service] [TokenValidator] Health check passed
+2026-11-24T21:13:57.866Z INFO [report-service] [ReportScheduler] Request completed status=204 durationMs=210
+2026-11-24T21:15:07.040Z INFO [report-service] [ReportRepository] Database query completed durationMs=96
+2026-11-24T21:16:16.215Z INFO [inventory-service] [StockResource] Health check passed
+2026-11-24T21:17:25.389Z INFO [auth-service] [TokenValidator] Request completed status=200 durationMs=79
+2026-11-24T21:18:34.564Z DEBUG [auth-service] [KeycloakClient] Health check passed
+2026-11-24T21:19:43.738Z INFO [auth-service] [TokenValidator] Database query completed durationMs=20
+2026-11-24T21:20:52.913Z INFO [auth-service] [SessionService] Cache hit key=order:91
+2026-11-24T21:22:02.088Z INFO [api-service] [OrderService] Database query completed durationMs=113
+2026-11-24T21:23:11.262Z INFO [report-service] [ExportService] Scheduled task completed
+2026-11-24T21:24:20.437Z INFO [payment-service] [TransactionService] Request completed status=204 durationMs=49
+2026-11-24T21:25:29.611Z INFO [api-service] [OrderResource] Cache hit key=order:95
+2026-11-24T21:26:38.786Z INFO [report-service] [ReportRepository] Request completed status=204 durationMs=210
+2026-11-24T21:27:47.960Z TRACE [auth-service] [KeycloakClient] Request completed status=200 durationMs=136
+2026-11-24T21:28:57.135Z INFO [notification-service] [RetryScheduler] Cache hit key=order:98
+2026-11-24T21:30:06.309Z DEBUG [report-service] [ExportService] Scheduled task completed
+2026-11-24T21:31:15.484Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T21:32:24.658Z INFO [payment-service] [TransactionService] Cache hit key=order:101
+2026-11-24T21:33:33.833Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=65
+2026-11-24T21:34:43.008Z INFO [payment-service] [PaymentGateway] Scheduled task completed
+2026-11-24T21:35:52.182Z INFO [report-service] [ReportScheduler] Database query completed durationMs=37
+2026-11-24T21:37:01.357Z DEBUG [api-service] [OrderService] Database query completed durationMs=171
+2026-11-24T21:38:10.531Z INFO [auth-service] [TokenValidator] Request completed status=200 durationMs=187
+2026-11-24T21:39:19.706Z INFO [inventory-service] [StockResource] Health check passed
+2026-11-24T21:40:28.880Z DEBUG [auth-service] [KeycloakClient] Scheduled task completed
+2026-11-24T21:41:38.055Z INFO [payment-service] [TransactionService] Health check passed
+2026-11-24T21:42:47.229Z INFO [report-service] [ReportScheduler] Request completed status=204 durationMs=33
+2026-11-24T21:43:56.404Z DEBUG [auth-service] [SessionService] Request completed status=204 durationMs=67
+2026-11-24T21:45:05.578Z INFO [inventory-service] [StockResource] Health check passed
+2026-11-24T21:46:14.753Z DEBUG [payment-service] [PaymentGateway] Scheduled task completed
+2026-11-24T21:47:23.927Z INFO [report-service] [ExportService] Scheduled task completed
+2026-11-24T21:48:33.102Z INFO [notification-service] [NotificationConsumer] Database query completed durationMs=115
+2026-11-24T21:49:42.277Z DEBUG [inventory-service] [StockRepository] Request completed status=200 durationMs=128
+2026-11-24T21:50:51.451Z INFO [auth-service] [KeycloakClient] Health check passed
+2026-11-24T21:52:00.626Z INFO [auth-service] [KeycloakClient] Cache hit key=order:118
+2026-11-24T21:53:09.800Z INFO [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T21:54:18.975Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=218
+2026-11-24T21:55:28.149Z DEBUG [report-service] [ExportService] Request completed status=200 durationMs=179
+2026-11-24T21:56:37.324Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T21:57:46.498Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T21:58:55.673Z INFO [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T22:00:04.847Z INFO [payment-service] [PaymentGateway] Cache hit key=order:125
+2026-11-24T22:01:14.022Z DEBUG [notification-service] [SmtpClient] Request accepted status=202
+2026-11-24T22:02:23.196Z DEBUG [report-service] [ReportRepository] Database query completed durationMs=224
+2026-11-24T22:03:32.371Z INFO [api-service] [HealthCheck] Scheduled task completed
+2026-11-24T22:04:41.546Z INFO [payment-service] [TransactionService] Health check passed
+2026-11-24T22:05:50.720Z INFO [notification-service] [RetryScheduler] Request accepted status=202
+2026-11-24T22:06:59.895Z DEBUG [auth-service] [SessionService] Request accepted status=202
+2026-11-24T22:08:09.069Z DEBUG [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T22:09:18.244Z INFO [inventory-service] [ReservationService] Scheduled task completed
+2026-11-24T22:10:27.418Z INFO [report-service] [ReportRepository] Health check passed
+2026-11-24T22:11:36.593Z INFO [notification-service] [SmtpClient] Processed event successfully
+2026-11-24T22:12:45.767Z INFO [auth-service] [SessionService] Request accepted status=202
+2026-11-24T22:13:54.942Z INFO [inventory-service] [ReservationService] Processed event successfully
+2026-11-24T22:15:04.116Z DEBUG [auth-service] [KeycloakClient] Cache hit key=order:138
+2026-11-24T22:16:13.291Z INFO [inventory-service] [StockRepository] Scheduled task completed
+2026-11-24T22:17:22.465Z INFO [auth-service] [TokenValidator] Request completed status=200 durationMs=239
+2026-11-24T22:18:31.640Z INFO [auth-service] [SessionService] Cache hit key=order:141
+2026-11-24T22:19:40.815Z INFO [api-service] [HealthCheck] Processed event successfully
+2026-11-24T22:20:49.989Z INFO [inventory-service] [ReservationService] Database query completed durationMs=41
+2026-11-24T22:21:59.164Z INFO [api-service] [OrderService] Health check passed
+2026-11-24T22:23:08.338Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T22:24:17.513Z INFO [report-service] [ReportRepository] Cache hit key=order:146
+2026-11-24T22:25:26.687Z INFO [payment-service] [PaymentGateway] Scheduled task completed
+2026-11-24T22:26:35.862Z INFO [inventory-service] [StockResource] Database query completed durationMs=189
+2026-11-24T22:27:45.036Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T22:28:54.211Z INFO [notification-service] [NotificationConsumer] Database query completed durationMs=63
+2026-11-24T22:30:03.385Z DEBUG [auth-service] [KeycloakClient] Request accepted status=202
+2026-11-24T22:31:12.560Z INFO [report-service] [ExportService] Request completed status=200 durationMs=123
+2026-11-24T22:32:21.734Z WARN [notification-service] [RetryScheduler] Transient upstream timeout; retry scheduled
+2026-11-24T22:33:30.909Z INFO [report-service] [ReportRepository] Database query completed durationMs=21
+2026-11-24T22:34:40.084Z INFO [api-service] [RequestFilter] Cache hit key=order:155
+2026-11-24T22:35:49.258Z TRACE [payment-service] [TransactionService] Request completed status=200 durationMs=4
+2026-11-24T22:36:58.433Z INFO [payment-service] [TransactionService] Database query completed durationMs=104
+2026-11-24T22:38:07.607Z INFO [report-service] [ReportRepository] Request completed status=204 durationMs=13
+2026-11-24T22:39:16.782Z INFO [auth-service] [TokenValidator] Request completed status=204 durationMs=129
+2026-11-24T22:40:25.956Z INFO [payment-service] [PaymentGateway] Request accepted status=202
+2026-11-24T22:41:35.131Z INFO [auth-service] [KeycloakClient] Health check passed
+2026-11-24T22:42:44.305Z INFO [api-service] [OrderResource] Database query completed durationMs=194
+2026-11-24T22:43:53.480Z INFO [payment-service] [PaymentGateway] Database query completed durationMs=159
+2026-11-24T22:45:02.654Z INFO [payment-service] [TransactionService] Processed event successfully
+2026-11-24T22:46:11.829Z DEBUG [report-service] [ReportRepository] Processed event successfully
+2026-11-24T22:47:21.004Z DEBUG [report-service] [ExportService] Request completed status=200 durationMs=51
+2026-11-24T22:48:30.178Z INFO [notification-service] [NotificationConsumer] Request completed status=200 durationMs=123
+2026-11-24T22:49:39.353Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T22:50:48.527Z INFO [inventory-service] [StockResource] Request completed status=204 durationMs=127
+2026-11-24T22:51:57.702Z INFO [inventory-service] [StockRepository] Processed event successfully
+2026-11-24T22:53:06.876Z INFO [payment-service] [PaymentResource] Database query completed durationMs=49
+2026-11-24T22:54:16.051Z INFO [notification-service] [RetryScheduler] Cache hit key=order:172
+2026-11-24T22:55:25.225Z INFO [api-service] [OrderResource] Health check passed
+2026-11-24T22:56:34.400Z INFO [inventory-service] [ReservationService] Request accepted status=202
+2026-11-24T22:57:43.574Z WARN [payment-service] [TransactionService] Cache miss; fallback to database
+2026-11-24T22:58:52.749Z DEBUG [auth-service] [TokenValidator] Processed event successfully
+2026-11-24T23:00:01.923Z DEBUG [api-service] [HealthCheck] Connection returned to pool
+2026-11-24T23:01:11.098Z INFO [report-service] [ReportRepository] Request completed status=200 durationMs=87
+2026-11-24T23:02:20.273Z INFO [api-service] [HealthCheck] Processed event successfully
+2026-11-24T23:03:29.447Z INFO [api-service] [OrderService] Request completed status=200 durationMs=193
+2026-11-24T23:04:38.622Z INFO [api-service] [HealthCheck] Database query completed durationMs=48
+2026-11-24T23:05:47.796Z INFO [notification-service] [DeliveryService] Cache hit key=order:182
+2026-11-24T23:06:56.971Z INFO [inventory-service] [StockRepository] Processed event successfully
+2026-11-24T23:08:06.145Z DEBUG [payment-service] [PaymentGateway] Database query completed durationMs=234
+2026-11-24T23:09:15.320Z INFO [report-service] [ExportService] Health check passed
+2026-11-24T23:10:24.494Z INFO [payment-service] [TransactionService] Connection returned to pool
+2026-11-24T23:11:33.669Z INFO [inventory-service] [StockRepository] Scheduled task completed
+2026-11-24T23:12:42.843Z INFO [inventory-service] [StockRepository] Scheduled task completed
+2026-11-24T23:13:52.018Z INFO [inventory-service] [StockResource] Request accepted status=202
+2026-11-24T23:15:01.192Z INFO [report-service] [ReportScheduler] Processed event successfully
+2026-11-24T23:16:10.367Z INFO [auth-service] [SessionService] Health check passed
+2026-11-24T23:17:19.542Z INFO [inventory-service] [StockRepository] Connection returned to pool
+2026-11-24T23:18:28.716Z INFO [notification-service] [SmtpClient] Database query completed durationMs=218
+2026-11-24T23:19:37.891Z INFO [notification-service] [DeliveryService] Request completed status=200 durationMs=144
+2026-11-24T23:20:47.065Z INFO [api-service] [RequestFilter] Request completed status=204 durationMs=111
+2026-11-24T23:21:56.240Z INFO [inventory-service] [StockResource] Database query completed durationMs=93
+2026-11-24T23:23:05.414Z INFO [payment-service] [TransactionService] Request completed status=204 durationMs=7
+2026-11-24T23:24:14.589Z INFO [api-service] [HealthCheck] Processed event successfully
+2026-11-24T23:25:23.763Z INFO [inventory-service] [StockResource] Database query completed durationMs=83
+2026-11-24T23:26:32.938Z INFO [auth-service] [SessionService] Connection returned to pool
+2026-11-24T23:27:42.112Z WARN [payment-service] [PaymentGateway] Transient upstream timeout; retry scheduled
+2026-11-24T23:28:51.287Z DEBUG [api-service] [OrderService] Health check passed
+2026-11-24T23:30:00.461Z INFO [auth-service] [TokenValidator] Health check passed
+2026-11-24T23:31:09.636Z INFO [notification-service] [DeliveryService] Scheduled task completed
+2026-11-24T23:32:18.811Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T23:33:27.985Z INFO [auth-service] [SessionService] Scheduled task completed
+2026-11-24T23:34:37.160Z INFO [payment-service] [PaymentResource] Request completed status=200 durationMs=51
+2026-11-24T23:35:46.334Z INFO [api-service] [RequestFilter] Cache hit key=order:208
+2026-11-24T23:36:55.509Z INFO [api-service] [OrderResource] Processed event successfully
+2026-11-24T23:38:04.683Z DEBUG [notification-service] [DeliveryService] Request completed status=204 durationMs=51
+2026-11-24T23:39:13.858Z DEBUG [api-service] [OrderService] Processed event successfully
+2026-11-24T23:40:23.032Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T23:41:32.207Z WARN [report-service] [ReportRepository] Queue depth above baseline
+2026-11-24T23:42:41.381Z INFO [auth-service] [TokenValidator] Scheduled task completed
+2026-11-24T23:43:50.556Z INFO [payment-service] [PaymentResource] Scheduled task completed
+2026-11-24T23:44:59.730Z INFO [inventory-service] [ReservationService] Request completed status=204 durationMs=77
+2026-11-24T23:46:08.905Z INFO [api-service] [HealthCheck] Request completed status=204 durationMs=154
+2026-11-24T23:47:18.080Z TRACE [report-service] [ExportService] Connection returned to pool
+2026-11-24T23:48:27.254Z INFO [report-service] [ReportScheduler] Scheduled task completed
+2026-11-24T23:49:36.429Z INFO [payment-service] [TransactionService] Scheduled task completed
+2026-11-24T23:50:45.603Z INFO [inventory-service] [StockResource] Request accepted status=202
+2026-11-24T23:51:54.778Z INFO [report-service] [ReportRepository] Database query completed durationMs=188
+2026-11-24T23:53:03.952Z INFO [notification-service] [DeliveryService] Cache hit key=order:223
+2026-11-24T23:54:13.127Z TRACE [notification-service] [RetryScheduler] Connection returned to pool
+2026-11-24T23:55:22.301Z INFO [payment-service] [TransactionService] Scheduled task completed
+2026-11-24T23:56:31.476Z INFO [report-service] [ExportService] Connection returned to pool
+2026-11-24T23:57:40.650Z INFO [notification-service] [SmtpClient] Health check passed
+2026-11-24T23:58:49.825Z INFO [inventory-service] [StockResource] Processed event successfully
+2026-11-24T23:59:59.000Z DEBUG [inventory-service] [StockResource] Connection returned to pool
