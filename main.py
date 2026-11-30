@@ -1,22 +1,76 @@
 import asyncio
+import json
+import traceback
+from pathlib import Path
+
+import aiosqlite
 
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 
 from agent import build_graph
 from logger import run_with_logging
 from config import Config
 
+from models import (
+    RoutingDecision,
+    AgentPlan,
+    PlanStep,
+    StepResult,
+    AgentAnswer,
+    ReplanDecision,
+)
+
+
+def print_result(result: dict):
+    print("Статус:", result.get("status"))
+
+    if result.get("stop_reason"):
+        print("Причина зупинки:", result["stop_reason"])
+
+    if result.get("answer"):
+        print("Відповідь:\n", result["answer"])
+
+    if result.get("interrupts"):
+        print("\nПідтвердіть дію:")
+
+        print(
+            json.dumps(
+                result["interrupts"],
+                ensure_ascii=False,
+                indent=2,
+                default=str,
+            )
+        )
+
+        print("Команди: /approve or /reject")
+
 
 async def main():
-    async with AsyncSqliteSaver.from_conn_string(
-        Config.CHECKPOINT_PATH
-    ) as checkpointer:
+    checkpoint_path = Path(Config.CHECKPOINT_PATH)
+
+    checkpoint_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    serializer = JsonPlusSerializer(
+        allowed_msgpack_modules=[
+            RoutingDecision,
+            AgentPlan,
+            PlanStep,
+            StepResult,
+            AgentAnswer,
+            ReplanDecision,
+        ]
+    )
+
+    async with aiosqlite.connect(str(checkpoint_path)) as connection:
+        checkpointer = AsyncSqliteSaver(connection, serde=serializer)
+
         graph = build_graph(checkpointer=checkpointer)
 
         thread_id = input("Session ID: ").strip() or "default"
-
-        print("DevOps AI Agent")
-        print("Commands: /state, /resume, /exit")
 
         config = {
             "configurable": {
@@ -24,6 +78,10 @@ async def main():
             },
             "recursion_limit": 100,
         }
+
+        print("DevOps AI Agent")
+
+        print("Commands: /state, /resume, /approve, /reject, /exit")
 
         while True:
             try:
@@ -35,49 +93,75 @@ async def main():
                 if prompt in {"/exit", "exit", "quit"}:
                     break
 
-                if prompt == "/state":
-                    snapshot = await graph.aget_state(config)
+                snapshot = await graph.aget_state(config)
 
+                pending = [
+                    item.value for task in snapshot.tasks for item in task.interrupts
+                ]
+
+                if prompt == "/state":
                     print("Статус:", snapshot.values)
-                    print("Наступний крок:", snapshot.next)
+                    print("Далі:", snapshot.next)
+                    print("Зупинки:", pending)
+                    continue
+
+                if prompt in {"/approve", "/reject"}:
+                    if not pending:
+                        print("Немає дій для підтвердження.")
+                        continue
+
+                    result = await run_with_logging(
+                        graph=graph,
+                        thread_id=thread_id,
+                        decision=prompt[1:],
+                    )
+
+                    print_result(result)
                     continue
 
                 if prompt == "/resume":
-                    snapshot = await graph.aget_state(config)
-
-                    if not snapshot.next:
-                        print("Немає незавершеного виконання.")
+                    if pending:
+                        print("Доступні команди: /approve або /reject")
                         continue
 
-                    result = await graph.ainvoke(
-                        None,
-                        config=config,
+                    if not snapshot.next:
+                        print("Немає незавершених завдань.")
+                        continue
+
+                    result = await run_with_logging(
+                        graph=graph,
+                        thread_id=thread_id,
                     )
 
-                    print(result.get("answer"))
+                    print_result(result)
                     continue
 
-                snapshot = await graph.aget_state(config)
-
                 if snapshot.next:
-                    print("Є незавершене завдання. Використай /resume.")
+                    print("Доступні команди: /resume, /approve або /reject.")
                     continue
 
                 result = await run_with_logging(
                     graph=graph,
                     prompt=prompt,
                     thread_id=thread_id,
-                    max_steps=20
+                    max_steps=100,
                 )
 
-                print(result.get("answer"))
+                print_result(result)
 
-            except (KeyboardInterrupt, EOFError):
+            except EOFError:
                 break
 
-            except Exception as exc:
-                print(f"Error: {exc}")
+            except asyncio.CancelledError:
+                raise
+
+            except Exception:
+                traceback.print_exc()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+
+    except KeyboardInterrupt:
+        print("\nРоботу завершено.")

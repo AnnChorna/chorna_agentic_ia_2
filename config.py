@@ -6,7 +6,7 @@ from dataclasses import dataclass
 class Config:
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY")
     MODEL_NAME: str = os.getenv("MODEL_NAME")
-    MODEL_URL: int = os.getenv("MODEL_URL")
+    MODEL_URL: str = os.getenv("MODEL_URL")
     TAVILY_API_KEY: str = os.getenv("TAVILY_API_KEY")
 
     CHECKPOINT_PATH: str = os.getenv(
@@ -18,9 +18,9 @@ class Config:
 
     CHROMA_PATH: str = os.getenv("CHROMA_PATH", default="/user/chroma")
     COLLECTION_NAME: str = os.getenv("COLLECTION_NAME", default="service_documentation")
-    CHUNK_SIZE: int = os.getenv("CHUNK_SIZE", default=1000)
-    CHUNK_OVERLAP: int = os.getenv("CHUNK_OVERLAP", default=200)
-    RAG_TOP_K: int = os.getenv("RAG_TOP_K", default=5)
+    CHUNK_SIZE: int = int(os.getenv("CHUNK_SIZE", default=1000))
+    CHUNK_OVERLAP: int = int(os.getenv("CHUNK_OVERLAP", default=200))
+    RAG_TOP_K: int = int(os.getenv("RAG_TOP_K", default=5))
 
     PLAYGROUND_PATH: str = os.getenv(
         "PLAYGROUND_PATH", default="/user/agent_playground"

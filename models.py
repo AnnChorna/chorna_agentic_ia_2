@@ -135,14 +135,43 @@ class StepResult(BaseModel):
     success: bool = True
 
 
+class AgentAnswer(BaseModel):
+    answer: str = Field(description="Відповідь користувачу")
+    confidence: float = Field(
+        description="Рівень впевненості агента у відповіді від 0 до 1", ge=0.0, le=1.0
+    )
+    sources: list[str] = Field(
+        default_factory=list,
+        description="Джерела інформації, використані для формування відповіді",
+    )
+
+
 class ReplanDecision(BaseModel):
-    decision: Literal["continue", "replan", "finish"]
+    """Модель для оновлення плану."""
 
-    reason: str = Field(description="Обґрунтування рішення")
+    decision: Literal["continue", "replan", "finish"] = Field(
+        ...,
+        description=(
+            "continue — продовжити поточний план; "
+            "replan — замінити поточний план; "
+            "finish — завершити виконання"
+        ),
+    )
 
-    plan: AgentPlan | None = None
+    reason: str = Field(
+        ...,
+        description="Обґрунтування рішення",
+        min_length=1,
+    )
 
-    answer: AgentAnswer | None = None
+    plan: AgentPlan | None = Field(
+        default=None,
+        description="Оновлений план. Лише для replan",
+    )
+
+    answer: AgentAnswer | None = Field(
+        default=None, description="Фінальна відповідь, якщо завдання виконано"
+    )
 
     @model_validator(mode="after")
     def validate_result(self) -> Self:
@@ -180,17 +209,6 @@ class AgentState(TypedDict):
 
     status: str
     stop_reason: str | None
-
-
-class AgentAnswer(BaseModel):
-    answer: str = Field(description="Відповідь користувачу")
-    confidence: float = Field(
-        description="Рівень впевненості агента у відповіді від 0 до 1", ge=0.0, le=1.0
-    )
-    sources: list[str] = Field(
-        default_factory=list,
-        description="Джерела інформації, використані для формування відповіді",
-    )
 
 
 class DocumentationSearchRequest(BaseModel):

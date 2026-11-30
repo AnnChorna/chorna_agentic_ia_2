@@ -1,10 +1,12 @@
 import asyncio
 import json
 import time
+import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
 from langchain_core.messages import HumanMessage, AIMessage
+from langgraph.types import Command, Overwrite
 
 from config import Config
 
@@ -72,23 +74,13 @@ class TrajectoryLogger:
 async def run_with_logging(
     graph,
     thread_id: str,
-    prompt: str,
-    max_steps: int = 5,
-    timeout: float = 30,
-    trajectory_path: str = None,
+    prompt: str | None = None,
+    max_steps: int = 20,
+    timeout: float = 180,
+    trajectory_path: str | None = None,
+    decision: str | None = None,
 ):
     logger = TrajectoryLogger()
-
-    state = {
-        "messages": [HumanMessage(content=prompt)],
-        "answer": None,
-        "step_count": 0,
-        "max_steps": max_steps,
-        "status": "running",
-        "stop_reason": None,
-    }
-
-    previous_output = prompt
 
     config = {
         "configurable": {
@@ -97,12 +89,58 @@ async def run_with_logging(
         "recursion_limit": 100,
     }
 
+    if decision is not None:
+        graph_input = Command(resume=decision)
+
+    elif prompt is None:
+        graph_input = None
+
+    else:
+        graph_input = {
+            "messages": [HumanMessage(content=prompt)],
+            "routing": None,
+            "initial_plan": None,
+            "plan": None,
+            "completed_steps": Overwrite([]),
+            "answer": None,
+            "step_count": 0,
+            "replan_count": 0,
+            "max_steps": max_steps,
+            "status": "running",
+            "stop_reason": None,
+        }
+
+    previous_output = prompt or decision or "resume"
+
+    status = None
+    stop_reason = None
+    pending = []
+
     try:
         async with asyncio.timeout(timeout):
             async for event in graph.astream(
-                state, config=config, stream_mode="updates"
+                graph_input,
+                config=config,
+                stream_mode="updates",
             ):
                 for node, output in event.items():
+                    if node == "__interrupt__":
+                        pending = [item.value for item in output]
+
+                        status = "awaiting_approval"
+
+                        logger.log_step(
+                            step_num=len(logger.steps) + 1,
+                            node=node,
+                            input_data=previous_output,
+                            output_data=str(pending),
+                        )
+
+                        continue
+
+                    if not isinstance(output, dict):
+                        continue
+
                     logger.log_step(
                         step_num=len(logger.steps) + 1,
                         node=node,
@@ -118,32 +156,42 @@ async def run_with_logging(
 
                     previous_output = str(output)
 
-                    state.update(
-                        {
-                            k: v
-                            for k, v in output.items()
-                            if k in ("answer", "status", "stop_reason")
-                        }
-                    )
-
-        if state["status"] == "running":
-            state["status"] = "completed"
-
     except TimeoutError:
-        state.update(status="timeout", stop_reason=f"Timeout after {timeout}s")
+        status = "timeout"
+        stop_reason = f"Timeout after {timeout}s"
 
-    except Exception as e:
-        state.update(status="error", stop_reason=f"{type(e).__name__}: {e}")
+    except asyncio.CancelledError:
+        raise
+
+    except Exception as exc:
+        status = "error"
+        stop_reason = f"{type(exc).__name__}: {exc}"
+        traceback.print_exc()
 
     finally:
-        if not trajectory_path:
-            trajectory_path = f"/trajectory-{thread_id}.json"
-        logger.save(Config.LOGS_PATH + trajectory_path, append=True)
+        path = (
+            Path(trajectory_path)
+            if trajectory_path
+            else Path(Config.LOGS_PATH) / f"trajectory-{thread_id}.json"
+        )
+
+        logger.save(str(path), append=True)
+
+    snapshot = await graph.aget_state(config)
+
+    state = snapshot.values
+
+    pending = [item.value for task in snapshot.tasks for item in task.interrupts]
+
+    if pending and status not in {"error", "timeout"}:
+        status = "awaiting_approval"
 
     return {
-        **(state["answer"] or {}),
-        "status": state["status"],
-        "stop_reason": state["stop_reason"],
+        **(state.get("answer") or {}),
+        "status": status or state.get("status"),
+        "stop_reason": stop_reason or state.get("stop_reason"),
         "steps": len(logger.steps),
         "trajectory": logger.steps,
+        "interrupts": pending,
+        "next": snapshot.next,
     }

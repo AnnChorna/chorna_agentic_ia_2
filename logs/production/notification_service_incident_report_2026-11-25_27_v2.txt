@@ -1,0 +1,52 @@
+ЗВІТ ПО ІНЦИДЕНТАХ: notification-service (production)
+Період: 2026-11-25 00:00 – 2026-11-27 23:59 (UTC)
+Джерела: logs/production/microservices_2026-11-25.log, microservices_2026-11-26.log, microservices_2026-11-27.log
+
+1. ЗВІДКА ПОМИЛОК (ERROR/FATAL)
+Всього ERROR: 28 (25.11 — 4; 26.11 — 14; 27.11 — 10). FATAL не зафіксовано.
+
+Топ-помилки за частотою:
+1) 'Invalid request payload status=422' — 12 (43%)
+   Розподіл по компонентах: DeliveryService — 5, RetryScheduler — 4, NotificationConsumer — 3, SmtpClient — 2 (errata: усього компонентів 14 записів 422 з урахуванням усіх днів; SmtpClient — 1 у 26.11 12:54).
+2) 'OptimisticLockException: concurrent update; operation rolled back' — 9 (32%)
+   Компоненти: RetryScheduler — 4, SmtpClient — 3, NotificationConsumer — 1, DeliveryService — 1.
+3) 'Upstream request failed status=502; retry scheduled' — 7 (25%)
+   Компоненти: NotificationConsumer — 3, DeliveryService — 2, RetryScheduler — 2.
+
+Динаміка: 26.11 — пік (14 ERROR); 422 рівномірно розподілені по всіх днях; OptimisticLock та 502 концентруються 26–27.11.
+
+2. ПОВʼЯЗАНІ ДЕГРАДАЦІЇ (WARN, всього 119)
+- 'Consumer processing delayed; database pool exhausted' (incidentId=INC-27) — 23 записи, лише NotificationConsumer, 27.11 09:42–14:44. Кластеризований сплеск ~5 годин.
+- 'Transient upstream timeout; retry scheduled' — 26 записів (25.11 — 3; 26.11 — 3; 27.11 — 20, сплеск 27.11).
+- 'Cache miss; fallback to database' — 29 записів.
+- 'Slow request durationMs=820' — 26 записів.
+- 'Queue depth above baseline' — 15 записів.
+
+Кореляції:
+- Спалах WARN 'database pool exhausted' (INC-27) 27.11 передує/супроводжує зростання OptimisticLockException та повільних запитів.
+- WARN 'Transient upstream timeout' корелює з ERROR 502 upstream (retry scheduled).
+- 'Queue depth above baseline' + 'Slow request' вказують на накопичення навантаження в чергах 26.11 (пік).
+
+3. ПРИЧИНИ ЗА ВНУТРІШНЬОЮ ДОКУМЕНТАЦІЄЮ
+- INC-27 (notification-service/05-observability-incidents.md; api-service/04-postgresql-runbook.md): 23 записи затримки consumer через вичерпання DB-пулу співпадають за часом з acquisition timeout/503 в api-service та lock contention у report-service. Пріоритетна гіпотеза — спільна проблема доступу до PostgreSQL (виснаження пулу/контеншн). Документація прямо вказує: не приписувати першопричину Kafka або SMTP без додаткових доказів. Конфігурація quarkus.datasource.jdbc.max-size=10 (notification-service/03-configuration-retry.md) — невеликий пул на тлі 'Queue depth above baseline' та 'Cache miss; fallback to database' (кожен cache miss додає навантаження на БД).
+- 422 Invalid request payload: за API-контрактом (api-service/02-api-contract.md) 422 означає некоректні бізнес-дані — 'Виправити payload'. Наявність 422 у RetryScheduler та NotificationConsumer вказує, що невалідні повідомлення повторно потрапляють у обробку (retry не фільтрує непоправні помилки).
+- 502 Upstream request failed: повʼязаний з транзитними таймаутами upstream (WARN 'Transient upstream timeout'); retry заплановано штатно, але частота 26–27.11 вказує на деградацію зовнішньої залежності або перевантаження через зростання черг.
+- OptimisticLockException: конкурентні оновлення одного запису; ймовірний звʼязок з contention у PostgreSQL (та сама гіпотеза INC-27) та з повторною обробкою одних і тих же подій consumer/RetryScheduler.
+
+Обмеження даних: у логах відсутні eventId/deliveryId — точну кількість унікальних порушених доставок визначити неможливо (документація вимагає підрахунку за унікальними ідентифікаторами). Документація описує INC-27 як staging-інцидент; збіг incidentId у production-логах потребує підтвердження. Звʼязок 422/502 з INC-27 не доведено.
+
+4. РЕКОМЕНДАЦІЇ
+P1 (терміново, 27.11 — активний сплеск):
+- Перевірити утилізацію DB connection pool notification-service та PostgreSQL (active connections, lock waits, SQLState 55P03/53300); узгодити з api-service/report-service щодо спільної причини INC-27.
+- Збільшити quarkus.datasource.jdbc.max-size (зараз 10) та/або додати statement/connection timeout, за потреби масштабувати інстанси БД.
+- Увімкнути/перевірити алерти: DB pool utilization > 90% за 5 хв, consumer lag > 500 за 5 хв, retry queue age > 10 хв, частка невдалих доставок > 5% за 10 хв, DLQ зростає за 15 хв.
+P2:
+- 422: додати валідацію payload на вході (contract validation) та DLQ/dead-letter для непоправних 422, щоб виключити повторні спроби у RetryScheduler; виправити джерело невалідних payload (провайдери подій).
+- 502/upstream: переглянути таймаути та retry policy до upstream (exponential backoff, circuit breaker); зібрати метрики доступності upstream за 26–27.11.
+- OptimisticLockException: додати обмежену кількість повторів з jitter, ревʼю транзакційних меж у DeliveryService/SmtpClient, зменшити тривалість транзакцій.
+P3:
+- Додати eventId/deliveryId у логи для точного підрахунку унікальних інцидентів.
+- Оптимізувати кеш (зменшити 'Cache miss; fallback to database') та моніторити queue depth проти baseline.
+- Впровадити шаблон звіту з документації (середовище, UTC-період, симптоми, докази, гіпотези, невідомі, вплив, дії, критерії відновлення).
+
+Критерії відновлення: відсутність нових 'database pool exhausted' протягом 1 години; споживання черг повернулось до baseline; ERROR 5xx та OptimisticLock повернулись до фонового рівня (< 1/год).

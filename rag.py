@@ -1,4 +1,5 @@
 import hashlib
+from pathlib import Path
 
 import chromadb
 import chromadb.utils.embedding_functions as embedding_functions
@@ -29,7 +30,7 @@ def load_documents():
         chunk_overlap=Config.CHUNK_OVERLAP,
     )
 
-    root = Config.DOCUMENTATION_PATH
+    root = Path(Config.DOCUMENTATION_PATH)
 
     if not root.is_dir():
         raise FileNotFoundError(root)
