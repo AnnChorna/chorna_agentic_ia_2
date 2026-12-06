@@ -42,6 +42,7 @@ replanner_llm = llm.with_structured_output(
 
 HITL_TOOLS = {
     "generate_incident_report",
+    "service_restart",
 }
 
 

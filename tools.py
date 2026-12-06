@@ -2,6 +2,7 @@ import concurrent.futures
 import json
 from datetime import datetime, timezone
 import os
+from functools import lru_cache
 from pathlib import Path
 
 from langchain_core.tools import tool
@@ -16,16 +17,24 @@ from models import (
     GenerateReportRequest,
     FileTreeRequest,
     DocumentationSearchRequest,
+    ServiceRestartRequest,
+    ServiceStatusRequest,
+    MetricsQueryRequest,
+    DnsLookupRequest,
 )
 from rag import retrieve_documents
 from utils import build_file_tree
 
-search_tool = TavilySearch(max_results=3)
+
+@lru_cache(maxsize=1)
+def get_search_tool():
+    return TavilySearch(max_results=3)
 
 
 @tool(args_schema=SearchRequest)
 def parallel_search(queries: list[str]) -> list:
     """Search multiple independent queries in parallel. Allowed number of queries: min = 1, max = 10."""
+    search_tool = get_search_tool()
 
     def search(query):
         try:
@@ -151,12 +160,132 @@ def search_knowledge(query: str, k: int = 5) -> list[dict]:
     return retrieve_documents(query, k)
 
 
+SERVICE_STATUSES = {
+    "api-service": {
+        "status": "degraded",
+        "replicas": 3,
+        "healthy_replicas": 2,
+        "uptime_seconds": 86400,
+    },
+    "notification-service": {
+        "status": "healthy",
+        "replicas": 2,
+        "healthy_replicas": 2,
+        "uptime_seconds": 172800,
+    },
+}
+
+
+@tool(args_schema=ServiceStatusRequest)
+def service_status(service_name: str) -> dict:
+    """Перевіряє стан сервісу."""
+
+    status = SERVICE_STATUSES.get(service_name)
+
+    if status is None:
+        return {
+            "service": service_name,
+            "error": "Service not found",
+        }
+
+    return {
+        "service": service_name,
+        **status,
+    }
+
+
+SERVICE_METRICS = {
+    "api-service": {
+        "cpu": [72, 78, 85, 91, 96, 98],
+        "ram": [65, 70, 78, 82, 87, 92],
+        "requests_per_second": [120, 150, 230, 310, 450, 480],
+        "runners": [10, 12, 15, 14, 12, 10],
+        "errors": [0, 0, 0, 2, 0, 0],
+    },
+    "notification-service": {
+        "cpu": [20, 25, 30, 28, 32, 29],
+        "ram": [40, 42, 41, 43, 45, 44],
+        "requests_per_second": [50, 55, 48, 60, 52, 58],
+        "runners": [10, 12, 15, 14, 12, 10],
+        "errors": [1, 0, 0, 0, 0, 0],
+    },
+}
+
+
+@tool(args_schema=MetricsQueryRequest)
+def metrics_query(
+    service: str,
+    metric: str,
+    period: int = 30,
+) -> dict:
+    """Отримує метрики сервісу за вказаний період."""
+
+    metrics = SERVICE_METRICS.get(service)
+
+    if metrics is None:
+        return {
+            "service": service,
+            "error": "Service not found",
+        }
+
+    values = metrics[metric]
+
+    return {
+        "service": service,
+        "metric": metric,
+        "period_minutes": period,
+        "min": min(values),
+        "max": max(values),
+        "avg": round(sum(values) / len(values), 2),
+        "values": values,
+    }
+
+
+DNS_RECORDS = {
+    "api-service.internal": ["10.0.0.10"],
+    "notification-service.internal": ["10.0.0.11"],
+    "postgres.internal": ["10.0.0.20"],
+    "kafka.internal": ["10.0.0.30"],
+}
+
+
+@tool(args_schema=DnsLookupRequest)
+def dns_lookup(domain: str) -> dict:
+    """Перевіряє DNS-розрішення доменного імені."""
+
+    addresses = DNS_RECORDS.get(domain, [])
+
+    return {
+        "domain": domain,
+        "status": "NOERROR" if addresses else "NXDOMAIN",
+        "resolved": bool(addresses),
+        "addresses": addresses,
+        "ttl": 300 if addresses else None,
+    }
+
+
+@tool(args_schema=ServiceRestartRequest)
+def service_restart(service_name: str, reason: str) -> dict:
+    """Імітація перезапуску сервісу."""
+
+    return {
+        "service": service_name,
+        "reason": reason,
+        "status": "restarted",
+        "mock": True,
+    }
+
+
 tools = [
     parallel_search,
     get_file_tree,
     get_service_logs,
     generate_incident_report,
     search_knowledge,
+    service_status,
+    metrics_query,
+    dns_lookup,
+    service_restart,
 ]
 tool_registry = {tool.name: tool for tool in tools}
 tool_descriptions = json.dumps(

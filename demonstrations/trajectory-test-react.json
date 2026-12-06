@@ -1,0 +1,58 @@
+{
+  "total_steps": 5,
+  "total_time_ms": 4806,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "router",
+      "input": "Чи є логи за 10.12.2026?",
+      "output": "{'routing': RoutingDecision(mode='react', reason='Простий запит: перевірка наявності логів за конкретну дату потребує одного виклику get_service_logs, без складних залежностей між діями.'), 'status': 'routed', 'stop_reason': None}",
+      "tool_calls": [],
+      "timestamp": "2026-12-06T20:42:01.517136+00:00",
+      "elapsed_ms": 1022
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "{'routing': RoutingDecision(mode='react', reason='Простий запит: перевірка наявності логів за конкретну дату потребує одного виклику get_service_logs, без складних залежностей між діями.'), 'status': 'routed', 'stop_reason': None}",
+      "output": "{'messages': [AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 7, 'prompt_tokens': 959, 'total_tokens': 966, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None, 'created_cache_tokens': 0, 'multimodal_tokens': None}}, 'model_provider': 'openai', 'model_name': 'glm-5.3-flash-nvfp4', 'system_fingerprint': 'vllm-0.26.1rc0+glm53.r35.vllmde982a50-tp4-8f909416', 'id': 'chatcmpl-82e8c7c1559ce009', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a24d17-97ad-7443-b847-84837bbe10cc-0', tool_calls=[{'name': 'get_file_tree', 'args': {}, 'id': 'chatcmpl-tool-8e7df71b1c7a1bf4', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 959, 'output_tokens': 7, 'total_tokens': 966, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}})], 'step_count': 1, 'status': 'running'}",
+      "tool_calls": [
+        {
+          "name": "get_file_tree",
+          "args": {},
+          "id": "chatcmpl-tool-8e7df71b1c7a1bf4",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-06T20:42:02.328396+00:00",
+      "elapsed_ms": 1833
+    },
+    {
+      "step": 3,
+      "node": "tools",
+      "input": "{'messages': [AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 7, 'prompt_tokens': 959, 'total_tokens': 966, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None, 'created_cache_tokens': 0, 'multimodal_tokens': None}}, 'model_provider': 'openai', 'model_name': 'glm-5.3-flash-nvfp4', 'system_fingerprint': 'vllm-0.26.1rc0+glm53.r35.vllmde982a50-tp4-8f909416', 'id': 'chatcmpl-82e8c7c1559ce009', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a24d17-97ad-7443-b847-84837bbe10cc-0', tool_calls=[{'name': 'get_file_tree', 'args': {}, 'id': 'chatcmpl-tool-8e7df71b1c7a1bf4', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 959, 'output_tokens': 7, 'total_tokens': 966, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}})], 'step_count': 1, 'status': 'running'}",
+      "output": "{'messages': [ToolMessage(content='├── documentation\\n│   ├── api-service\\n│   │   ├── 01-architecture.md\\n│   │   ├── 02-api-contract.md\\n│   │   ├── 03-configuration.md\\n│   │   ├── 04-postgresql-runbook.md\\n│   │   └── 05-observability-incidents.md\\n│   └── notification-service\\n│       ├── 01-architecture.md\\n│       ├── 02-event-contract.md\\n│       ├── 03-configuration-retry.md\\n│       ├── 04-kafka-runbook.md\\n│       └── 05-observability-incidents.md\\n└── logs\\n    ├── production\\n    │   ├── microservices_2026-11-23.log\\n    │   ├── microservices_2026-11-24.log\\n    │   ├── microservices_2026-11-25.log\\n    │   ├── microservices_2026-11-26.log\\n    │   └── microservices_2026-11-27.log\\n    └── staging\\n        ├── microservices_staging_2026-11-23.log\\n        ├── microservices_staging_2026-11-24.log\\n        ├── microservices_staging_2026-11-25.log\\n        ├── microservices_staging_2026-11-26.log\\n        └── microservices_staging_2026-11-27.log', name='get_file_tree', id='f2dddcde-831d-4396-853a-1b26fda20d8f', tool_call_id='chatcmpl-tool-8e7df71b1c7a1bf4')]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-06T20:42:02.334337+00:00",
+      "elapsed_ms": 1839
+    },
+    {
+      "step": 4,
+      "node": "agent",
+      "input": "{'messages': [ToolMessage(content='├── documentation\\n│   ├── api-service\\n│   │   ├── 01-architecture.md\\n│   │   ├── 02-api-contract.md\\n│   │   ├── 03-configuration.md\\n│   │   ├── 04-postgresql-runbook.md\\n│   │   └── 05-observability-incidents.md\\n│   └── notification-service\\n│       ├── 01-architecture.md\\n│       ├── 02-event-contract.md\\n│       ├── 03-configuration-retry.md\\n│       ├── 04-kafka-runbook.md\\n│       └── 05-observability-incidents.md\\n└── logs\\n    ├── production\\n    │   ├── microservices_2026-11-23.log\\n    │   ├── microservices_2026-11-24.log\\n    │   ├── microservices_2026-11-25.log\\n    │   ├── microservices_2026-11-26.log\\n    │   └── microservices_2026-11-27.log\\n    └── staging\\n        ├── microservices_staging_2026-11-23.log\\n        ├── microservices_staging_2026-11-24.log\\n        ├── microservices_staging_2026-11-25.log\\n        ├── microservices_staging_2026-11-26.log\\n        └── microservices_staging_2026-11-27.log', name='get_file_tree', id='f2dddcde-831d-4396-853a-1b26fda20d8f', tool_call_id='chatcmpl-tool-8e7df71b1c7a1bf4')]}",
+      "output": "{'messages': [AIMessage(content='Ні, логів за 10.12.2026 **немає**.\\n\\nВ системі доступні лише логи за період **23–27 листопада 2026 року**:\\n\\n**Production** (`logs/production/`):\\n- microservices_2026-11-23.log\\n- microservices_2026-11-24.log\\n- microservices_2026-11-25.log\\n- microservices_2026-11-26.log\\n- microservices_2026-11-27.log\\n\\n**Staging** (`logs/staging/`):\\n- microservices_staging_2026-11-23.log\\n- microservices_staging_2026-11-24.log\\n- microservices_staging_2026-11-25.log\\n- microservices_staging_2026-11-26.log\\n- microservices_staging_2026-11-27.log\\n\\nЯкщо вам потрібна інформація за грудень 2026, можу допомогти перевірити, чи є щось релевантне у внутрішній документації (наприклад, звіти про інциденти в `05-observability-incidents.md`). Або ж можемо проаналізувати наявні логи за листопад. Що вас цікавить?', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 308, 'prompt_tokens': 1275, 'total_tokens': 1583, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 23, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 965, 'image_tokens': None, 'text_tokens': None, 'created_cache_tokens': 0, 'multimodal_tokens': None}}, 'model_provider': 'openai', 'model_name': 'glm-5.3-flash-nvfp4', 'system_fingerprint': 'vllm-0.26.1rc0+glm53.r35.vllmde982a50-tp4-8f909416', 'id': 'chatcmpl-8e61773a904b5c3a', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a24d17-9ade-77d8-bfc4-da00a15848f3-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 1275, 'output_tokens': 308, 'total_tokens': 1583, 'input_token_details': {'cache_read': 965}, 'output_token_details': {'reasoning': 23}})], 'step_count': 2, 'status': 'running'}",
+      "tool_calls": [],
+      "timestamp": "2026-12-06T20:42:03.811753+00:00",
+      "elapsed_ms": 3316
+    },
+    {
+      "step": 5,
+      "node": "format_output",
+      "input": "{'messages': [AIMessage(content='Ні, логів за 10.12.2026 **немає**.\\n\\nВ системі доступні лише логи за період **23–27 листопада 2026 року**:\\n\\n**Production** (`logs/production/`):\\n- microservices_2026-11-23.log\\n- microservices_2026-11-24.log\\n- microservices_2026-11-25.log\\n- microservices_2026-11-26.log\\n- microservices_2026-11-27.log\\n\\n**Staging** (`logs/staging/`):\\n- microservices_staging_2026-11-23.log\\n- microservices_staging_2026-11-24.log\\n- microservices_staging_2026-11-25.log\\n- microservices_staging_2026-11-26.log\\n- microservices_staging_2026-11-27.log\\n\\nЯкщо вам потрібна інформація за грудень 2026, можу допомогти перевірити, чи є щось релевантне у внутрішній документації (наприклад, звіти про інциденти в `05-observability-incidents.md`). Або ж можемо проаналізувати наявні логи за листопад. Що вас цікавить?', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 308, 'prompt_tokens': 1275, 'total_tokens': 1583, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 23, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 965, 'image_tokens': None, 'text_tokens': None, 'created_cache_tokens': 0, 'multimodal_tokens': None}}, 'model_provider': 'openai', 'model_name': 'glm-5.3-flash-nvfp4', 'system_fingerprint': 'vllm-0.26.1rc0+glm53.r35.vllmde982a50-tp4-8f909416', 'id': 'chatcmpl-8e61773a904b5c3a', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a24d17-9ade-77d8-bfc4-da00a15848f3-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 1275, 'output_tokens': 308, 'total_tokens': 1583, 'input_token_details': {'cache_read': 965}, 'output_token_details': {'reasoning': 23}})], 'step_count': 2, 'status': 'running'}",
+      "output": "{'answer': {'answer': 'Ні, логів за 10.12.2026 **немає**.\\n\\nВ системі доступні лише логи за період **23–27 листопада 2026 року**:\\n\\n**Production** (`logs/production/`):\\n- microservices_2026-11-23.log\\n- microservices_2026-11-24.log\\n- microservices_2026-11-25.log\\n- microservices_2026-11-26.log\\n- microservices_2026-11-27.log\\n\\n**Staging** (`logs/staging/`):\\n- microservices_staging_2026-11-23.log\\n- microservices_staging_2026-11-24.log\\n- microservices_staging_2026-11-25.log\\n- microservices_staging_2026-11-26.log\\n- microservices_staging_2026-11-27.log\\n\\nЯкщо вам потрібна інформація за грудень 2026, можу допомогти перевірити, чи є щось релевантне у внутрішній документації (наприклад, звіти про інциденти в `05-observability-incidents.md`). Або ж можемо проаналізувати наявні логи за листопад. Що вас цікавить?', 'confidence': 1.0, 'sources': ['logs/production/', 'logs/staging/']}, 'status': 'completed', 'stop_reason': None}",
+      "tool_calls": [],
+      "timestamp": "2026-12-06T20:42:05.301525+00:00",
+      "elapsed_ms": 4806
+    }
+  ]
+}

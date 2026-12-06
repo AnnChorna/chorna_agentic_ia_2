@@ -17,8 +17,10 @@ answers = [
 
 
 def test_parallel_search():
-    with patch.object(tools, "search_tool") as mock:
-        mock.invoke.side_effect = lambda data: answers[queries.index(data["query"])]
+    with patch.object(tools, "get_search_tool") as mock:
+        search = mock.return_value
+
+        search.invoke.side_effect = lambda data: answers[queries.index(data["query"])]
 
         result = tools.parallel_search.invoke({"queries": queries})
 
@@ -27,23 +29,32 @@ def test_parallel_search():
             {"query": queries[1], "result": answers[1]},
         ]
 
-        mock.invoke.assert_has_calls(
-            [call({"query": queries[0]}), call({"query": queries[1]})], any_order=True
+        search.invoke.assert_has_calls(
+            [
+                call({"query": queries[0]}),
+                call({"query": queries[1]}),
+            ],
+            any_order=True,
         )
 
-        assert mock.invoke.call_count == 2
+        assert search.invoke.call_count == 2
+        mock.assert_called_once_with()
 
 
 def test_parallel_search_error():
-    with patch.object(tools, "search_tool") as mock:
-        mock.invoke.side_effect = Exception("Search failed")
+    with patch.object(tools, "get_search_tool") as mock:
+        search = mock.return_value
+        search.invoke.side_effect = Exception("Search failed")
 
         result = tools.parallel_search.invoke({"queries": [queries[0]]})
 
         assert result == [{"query": queries[0], "error": "Search failed"}]
 
+        search.invoke.assert_called_once_with({"query": queries[0]})
+        mock.assert_called_once_with()
 
-def test_parallel_search_empty_quesries_error():
+
+def test_parallel_search_empty_queries_error():
     with pytest.raises(
         ValidationError, match="Value error, queries не можу бути порожнім"
     ):
@@ -57,8 +68,9 @@ def test_parallel_search_partial_failure():
 
         raise RuntimeError("Search failed")
 
-    with patch("tools.search_tool") as mock:
-        mock.invoke.side_effect = search_side_effect
+    with patch.object(tools, "get_search_tool") as mock:
+        search = mock.return_value
+        search.invoke.side_effect = search_side_effect
 
         result = tools.parallel_search.invoke({"queries": queries})
 
@@ -67,7 +79,8 @@ def test_parallel_search_partial_failure():
             {"query": queries[1], "error": "Search failed"},
         ]
 
-        assert mock.invoke.call_count == 2
+        assert search.invoke.call_count == 2
+        mock.assert_called_once_with()
 
 
 @pytest.mark.parametrize("count", [0, 11, 100])
@@ -112,10 +125,84 @@ def test_generate_incident_report_empty_content_error():
 
 
 def test_search_knowledge_success():
-    documents = [{"content": "Kafka configuration", "source": "scout-service.md"}]
+    documents = [{"content": "Kafka configuration", "source": "api-service.md"}]
 
     with patch.object(tools, "retrieve_documents", return_value=documents) as mock:
         result = tools.search_knowledge.invoke({"query": "Kafka configuration"})
 
         assert result == documents
         mock.assert_called_once()
+
+
+def test_service_status_success():
+    result = tools.service_status.invoke({"service_name": "api-service"})
+
+    assert result["status"] == "degraded"
+
+
+def test_service_status_not_found():
+    result = tools.service_status.invoke({"service_name": "unknown"})
+
+    assert "error" in result
+
+
+def test_metrics_query_success():
+    result = tools.metrics_query.invoke(
+        {
+            "service": "api-service",
+            "metric": "cpu",
+            "period": 30,
+        }
+    )
+
+    assert result["min"] == 72
+    assert result["max"] == 98
+
+
+def test_metrics_query_invalid_metric():
+    with pytest.raises(ValidationError):
+        tools.metrics_query.invoke(
+            {
+                "service": "api-service",
+                "metric": "unknown",
+            }
+        )
+
+
+def test_dns_lookup_success():
+    result = tools.dns_lookup.invoke({"domain": "api-service.internal"})
+
+    assert result["resolved"] is True
+    assert result["addresses"] == ["10.0.0.10"]
+
+
+def test_dns_lookup_not_found():
+    result = tools.dns_lookup.invoke({"domain": "unknown.internal"})
+
+    assert result["resolved"] is False
+    assert result["status"] == "NXDOMAIN"
+
+
+def test_service_restart_success():
+    with patch.dict(
+        tools.SERVICE_STATUSES,
+        {
+            "api-service": {
+                "status": "degraded",
+                "replicas": 3,
+                "healthy_replicas": 2,
+                "uptime_seconds": 86400,
+            }
+        },
+        clear=True,
+    ):
+        result = tools.service_restart.invoke(
+            {
+                "service_name": "api-gateway",
+                "reason": "High CPU usage",
+            }
+        )
+
+        assert result["service"] == "api-gateway"
+        assert result["reason"] == "High CPU usage"
+        assert result["status"] == "restarted"

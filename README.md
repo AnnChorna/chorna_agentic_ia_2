@@ -147,10 +147,5 @@ Process finished with exit code 0
 Run tests:
 
 ```
-pytest tests/model_tests.py -v
-```
-or
-
-```
-dotenv -f .env run -- python -m pytest tests/model_tests.py -v
+python -m pytest tests/model_tests.py -v
 ```

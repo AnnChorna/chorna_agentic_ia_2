@@ -233,3 +233,56 @@ class DocumentationSearchRequest(BaseModel):
             raise ValueError("Query cannot be empty")
 
         return value.strip()
+
+
+class ServiceStatusRequest(BaseModel):
+    service_name: str = Field(..., min_length=1, description="Назва сервісу")
+
+
+class MetricsQueryRequest(BaseModel):
+    service: str = Field(..., min_length=1, description="Назва сервісу")
+
+    metric: Literal["cpu", "ram", "requests_per_second", "runners", "errors"] = Field(
+        ..., description="Тип метрики"
+    )
+
+    period: int = Field(
+        default=30, ge=1, le=10000, description="Період аналізу у хвилинах"
+    )
+
+
+class DnsLookupRequest(BaseModel):
+    domain: str = Field(
+        ..., min_length=1, max_length=253, description="Доменне ім'я сервісу"
+    )
+
+    @field_validator("domain")
+    @classmethod
+    def validate_domain(cls, value: str) -> str:
+        value = value.strip().lower().rstrip(".")
+
+        if not re.fullmatch(
+            r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
+            r"(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+",
+            value,
+        ):
+            raise ValueError("Некоректне доменне ім'я")
+
+        return value
+
+
+class ServiceRestartRequest(BaseModel):
+    """Запит для пошуку даних у документації."""
+
+    service_name: str = Field(min_length=1, description="Назва сервісу")
+    reason: str = Field(min_length=10, description="Причина перезавантаження")
+
+    @field_validator("reason", "service_name")
+    @classmethod
+    def validate_not_blank(cls, value: str) -> str:
+        value = value.strip()
+
+        if not value:
+            raise ValueError("Значення не може бути пустим")
+
+        return value
