@@ -47,7 +47,7 @@ def print_result(result: dict):
 
 
 async def main():
-    checkpoint_path = Path(Config.CHECKPOINT_PATH)
+    checkpoint_path = Path(Config.CHECKPOINT_PATH).resolve()
 
     checkpoint_path.parent.mkdir(
         parents=True,

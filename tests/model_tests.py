@@ -137,7 +137,7 @@ def test_search_knowledge_success():
 def test_service_status_success():
     result = tools.service_status.invoke({"service_name": "api-service"})
 
-    assert result["status"] == "degraded"
+    assert result["status"] == "active"
 
 
 def test_service_status_not_found():
@@ -188,7 +188,7 @@ def test_service_restart_success():
         tools.SERVICE_STATUSES,
         {
             "api-service": {
-                "status": "degraded",
+                "status": "active",
                 "replicas": 3,
                 "healthy_replicas": 2,
                 "uptime_seconds": 86400,

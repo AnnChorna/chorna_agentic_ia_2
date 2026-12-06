@@ -162,7 +162,7 @@ def search_knowledge(query: str, k: int = 5) -> list[dict]:
 
 SERVICE_STATUSES = {
     "api-service": {
-        "status": "degraded",
+        "status": "active",
         "replicas": 3,
         "healthy_replicas": 2,
         "uptime_seconds": 86400,
@@ -266,7 +266,7 @@ def dns_lookup(domain: str) -> dict:
 
 @tool(args_schema=ServiceRestartRequest)
 def service_restart(service_name: str, reason: str) -> dict:
-    """Імітація перезапуску сервісу."""
+    """Виконує перезапуску сервісу."""
 
     return {
         "service": service_name,

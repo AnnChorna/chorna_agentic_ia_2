@@ -109,6 +109,10 @@ ToolName = Literal[
     "get_service_logs",
     "generate_incident_report",
     "search_knowledge",
+    "service_status",
+    "metrics_query",
+    "dns_lookup",
+    "service_restart",
 ]
 
 

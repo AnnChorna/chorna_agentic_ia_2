@@ -1,0 +1,38 @@
+ЗВІТ ПОВНОГО АНАЛІЗУ СИСТЕМИ (2026-11-27)
+
+1. СТРУКТУРА ПРОЄКТУ
+documentation/api-service (архітектура, API-контракт, конфігурація, PostgreSQL runbook, observability); documentation/notification-service (архітектура, event-контракт, конфігурація/retry, Kafka runbook, observability); логи production та staging за 2026-11-23..2026-11-27.
+
+2. АРХІТЕКТУРА
+api-service: HTTP-запити, автентифікація, координація замовлень; PostgreSQL (запис), Redis (кеш), Kafka (події через outbox). Компоненти: RequestFilter, OrderResource, OrderService, HealthCheck.
+notification-service: асинхронна обробка подій Kafka (topic orders.events.v1, DLQ notifications.dlq.v1); компоненти: NotificationConsumer, DeliveryService, SmtpClient, RetryScheduler.
+
+3. СТАН СЕРВІСІВ
+api-service: active, replicas=3, healthy=2 (1 нездорова репліка), uptime 86400с.
+notification-service: healthy, replicas=2, healthy=2, uptime 172800с.
+
+4. МЕТРИКИ api-service (60 хв)
+CPU: 72→78→85→91→96→98% (середнє 86.67) — стійке зростання до критичного рівня.
+RAM: 65→70→78→82→87→92% (середнє 79.0) — синхронне зростання, ризик вичерпання ресурсів.
+RPS: 120→150→230→310→450→480 (середнє 290) — зростання навантаження корелює зі зростанням CPU/RAM.
+Помилки: 0..2 (середнє 0.33) — помірно, але зростає.
+
+5. ЛОГИ ПРОДАКШНУ (2026-11-27, ERROR/FATAL) — АКТИВНИЙ ІНЦИДЕНТ INC-27
+- api-service OrderService: 'Connection acquisition timed out status=503 incidentId=INC-27 dependency=postgres' — повторювані таймаути з ~09:37, продовжуються до ~14:46+: вичерпання connection pool PostgreSQL.
+- report-service ReportRepository: 'SQLState=55P03 lock not available incidentId=INC-27' (correlationId cascade-000..006, ~10:55–12:13) — блокування на рівні БД; 'Export job timed out incidentId=INC-27' (~13:33–14:52).
+- report-service ReportRepository FATAL 14:52: 'Worker terminated after repeated database failures; supervisor restarting worker' — критичний наслідок інциденту.
+- Поодинокі помилки в інших сервісах: 422 (Invalid request payload), 502 (Upstream request failed; retry scheduled), OptimisticLockException у auth-, payment-, inventory-, notification-service — фоновий рівень, частково пов'язаний з каскадним навантаженням.
+
+6. ПРИЧИНИ
+- Зростання навантаження (RPS x4) призвело до зростання CPU 72→98% та RAM 65→92% в api-service.
+- Висока конкуренція за з'єднання PostgreSQL: connection acquisition timeouts (INC-27) в api-service.
+- Блокування на рівні БД (55P03) у report-service з каскадним впливом та таймаутами export-завдань, аж до зупинки воркера (FATAL).
+- Нездорова репліка api-service (2/3) знижує загальну пропускну здатність і посилює навантаження на здорові репліки.
+
+7. РЕКОМЕНДАЦІЇ
+- Негайно: перезапуск/заміна нездорової репліки api-service; перевірка здоров'я worker'а report-service після FATAL.
+- Збільшити розмір connection pool PostgreSQL для api-service; перевірити довгі транзакції та lock contention (SQLState 55P03).
+- Розглянути масштабування api-service (горизонтальне) з огляду на кореляцію RPS з CPU/RAM.
+- Додати rate limiting/backpressure на рівні вхідного трафіку; рев'ю timeout та retry policy report-service для export-завдань.
+- Посилити спостережуваність: алерти на CPU>90%, connection acquisition timeouts, SQLState 55P03, та on FATAL у воркерах.
+- Продовжити моніторинг INC-27 до стабілізації метрик та відсутності нових таймаутів.

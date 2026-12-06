@@ -30,19 +30,34 @@ llm = ChatOpenAI(model=Config.MODEL_NAME, base_url=Config.MODEL_URL)
 llm_with_tools = llm.bind_tools(tools)
 tool_node = ToolNode(tools)
 
-structured_llm = llm.with_structured_output(AgentAnswer, method="function_calling")
-router_llm = llm.with_structured_output(
-    RoutingDecision, method="json_schema", include_raw=True
+structured_llm = llm.with_structured_output(
+    AgentAnswer,
+    method="json_schema",
+    include_raw=True,
 )
-planner_llm = llm.with_structured_output(AgentPlan, method="function_calling")
+
+router_llm = llm.with_structured_output(
+    RoutingDecision,
+    method="json_schema",
+    include_raw=True,
+)
+
+planner_llm = llm.with_structured_output(
+    AgentPlan,
+    method="json_schema",
+    include_raw=True,
+)
+
 replanner_llm = llm.with_structured_output(
-    ReplanDecision, method="json_schema", include_raw=True
+    ReplanDecision,
+    method="json_schema",
+    include_raw=True,
 )
 
 
 HITL_TOOLS = {
-    "generate_incident_report",
-    "service_restart",
+    "generate_incident_report": "Створення нового файлу",
+    "service_restart": "Можлива тимчасова недоступність сервісу",
 }
 
 
@@ -162,30 +177,60 @@ async def router_node(state: AgentState) -> dict:
 
 
 async def planner_node(state: AgentState) -> dict:
-    plan = await planner_llm.ainvoke(
+    response = await planner_llm.ainvoke(
         [
             SystemMessage(
                 content=f"""
-            Створи стислий і практичний план дій для виконання запиту користувача.
+                Створи стислий і практичний план дій
+                для виконання запиту користувача.
 
-            Доступні інструменти:
-            {tool_descriptions}
+                Доступні інструменти:
+                {tool_descriptions}
 
-            Не виконуй план.
-            Не відповідай на запитання користувача.
-            Уникай зайвих кроків.
-            Використовуй лише доступні інструменти.
-            Не використовуй інструменти без необхідності.
-        """
+                Не виконуй план.
+                Не відповідай на запитання користувача.
+                Уникай зайвих кроків.
+                Використовуй лише доступні інструменти.
+                Не використовуй інструменти без необхідності.
+
+                Поверни виключно JSON відповідно до схеми:
+
+                {
+                    json.dumps(
+                        AgentPlan.model_json_schema(),
+                        ensure_ascii=False,
+                        indent=2,
+                    )
+                }
+                """
             ),
             *get_context_messages(state),
         ]
     )
 
+    plan = response["parsed"]
+
+    if plan is None:
+        raw = response["raw"]
+
+        print("Content:", raw.content)
+        print("Tool calls:", raw.tool_calls)
+        print("Metadata:", raw.response_metadata)
+        print("Parsing error:", response["parsing_error"])
+
+        return {
+            "initial_plan": None,
+            "plan": None,
+            "status": "failed",
+            "stop_reason": "AgentPlan пустий",
+            "answer": None,
+        }
+
     return {
         "initial_plan": plan.model_copy(deep=True),
         "plan": plan,
         "status": "planned",
+        "stop_reason": None,
     }
 
 
@@ -486,17 +531,19 @@ def loop_detected(state: AgentState) -> dict:
 
 
 async def format_output(state: AgentState) -> dict:
-    answer = await structured_llm.ainvoke(
+    response = await structured_llm.ainvoke(
         [
             SystemMessage(
                 content="""
-            Перетвори готову відповідь агента у структурований формат.
-            Не виконуй початкове завдання повторно.
-            Не вигадуй фактів або джерел.
-        """
+                Перетвори готову відповідь агента
+                у структурований формат.
+
+                Не виконуй початкове завдання повторно.
+                Не вигадуй фактів або джерел.
+                """
             ),
             HumanMessage(
-                content=str(
+                content=json.dumps(
                     {
                         "answer": state["messages"][-1].content,
                         "tool_results": [
@@ -504,13 +551,31 @@ async def format_output(state: AgentState) -> dict:
                             for msg in state["messages"]
                             if isinstance(msg, ToolMessage)
                         ],
-                    }
+                    },
+                    ensure_ascii=False,
                 )
             ),
         ]
     )
 
-    return {"answer": answer.model_dump(), "status": "completed", "stop_reason": None}
+    answer = response["parsed"]
+
+    if answer is None:
+        print("Content:", response["raw"].content)
+        print("Parsing error:", response["parsing_error"])
+        print("Metadata:", response["raw"].response_metadata)
+
+        return {
+            "status": "failed",
+            "stop_reason": "AgentAnswer пустий",
+            "answer": None,
+        }
+
+    return {
+        "answer": answer.model_dump(),
+        "status": "completed",
+        "stop_reason": None,
+    }
 
 
 def route_execution(state: AgentState) -> str:
@@ -531,7 +596,7 @@ def request_approval(tool_name: str, arguments: dict) -> bool:
             "type": "tool_approval",
             "tool": tool_name,
             "arguments": arguments,
-            "risk": "Створення нового файлу",
+            "risk": HITL_TOOLS[tool_name],
             "message": "Підтвердіть виконання операції",
         }
     )
@@ -552,7 +617,9 @@ async def guarded_tools_node(
             {
                 "type": "tool_approval",
                 "calls": risky_calls,
-                "risk": "Оновлення файлової системи",
+                "risk": {
+                    call["name"]: HITL_TOOLS[call["name"]] for call in risky_calls
+                },
             }
         )
 
@@ -634,7 +701,14 @@ def build_graph(checkpointer=None):
     builder.add_edge("format_output", END)
 
     # Plan-and-Execute
-    builder.add_edge("planner", "executor")
+    builder.add_conditional_edges(
+        "planner",
+        should_continue_plan,
+        {
+            "executor": "executor",
+            END: END,
+        },
+    )
     builder.add_edge("executor", "replanner")
 
     builder.add_conditional_edges(
