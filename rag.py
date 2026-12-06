@@ -1,4 +1,5 @@
 import hashlib
+from functools import lru_cache
 from pathlib import Path
 
 import chromadb
@@ -9,21 +10,27 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from config import Config
 
 
-client = chromadb.PersistentClient(path=str(Config.CHROMA_PATH))
-
-openai_ef = embedding_functions.OpenAIEmbeddingFunction(
-    model_name="text-embedding-3-small"
-)
+@lru_cache(maxsize=1)
+def get_chroma_client():
+    return chromadb.PersistentClient(path=str(Config.CHROMA_PATH))
 
 
-collection = client.get_or_create_collection(
-    name=Config.COLLECTION_NAME,
-    embedding_function=openai_ef,
-)
+@lru_cache(maxsize=1)
+def get_chroma_collection():
+    openai_ef = embedding_functions.OpenAIEmbeddingFunction(
+        model_name="text-embedding-3-small"
+    )
+
+    return get_chroma_client().get_or_create_collection(
+        name=Config.COLLECTION_NAME,
+        embedding_function=openai_ef,
+    )
 
 
 def load_documents():
     """Завантажує та індексує Markdown-документацію."""
+
+    collection = get_chroma_collection()
 
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=Config.CHUNK_SIZE,
@@ -80,6 +87,7 @@ def retrieve_documents(
 ) -> list[dict]:
     """Виконує семантичний пошук у документації."""
 
+    collection = get_chroma_collection()
     count = collection.count()
 
     if count == 0:
@@ -107,6 +115,7 @@ def retrieve_documents(
 
 
 def documentation_exists(service: str) -> bool:
+    collection = get_chroma_collection()
     result = collection.get(
         where={"service": service},
         limit=1,

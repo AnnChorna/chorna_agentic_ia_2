@@ -142,3 +142,15 @@ Process finished with exit code 0
 3. session memory
 
 ![img.png](demonstrations/session-memory.png)
+
+
+Run tests:
+
+```
+pytest tests/model_tests.py -v
+```
+or
+
+```
+dotenv -f .env run -- python -m pytest tests/model_tests.py -v
+```
