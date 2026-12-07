@@ -1,7 +1,7 @@
 import operator
 import re
 from datetime import datetime
-from typing import Self, Literal, TypedDict, Annotated
+from typing import Self, Literal, TypedDict, Annotated, Any
 
 from langchain_core.messages import BaseMessage
 from langgraph.graph import add_messages
@@ -290,3 +290,9 @@ class ServiceRestartRequest(BaseModel):
             raise ValueError("Значення не може бути пустим")
 
         return value
+
+
+class ToolResult(BaseModel):
+    status: Literal["success", "error"]
+    data: Any = None
+    error: str | None = None

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import os
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 from langchain_core.tools import tool
 from langchain_tavily import TavilySearch
@@ -21,6 +22,7 @@ from models import (
     ServiceStatusRequest,
     MetricsQueryRequest,
     DnsLookupRequest,
+    ToolResult,
 )
 from rag import retrieve_documents
 from utils import build_file_tree
@@ -31,8 +33,22 @@ def get_search_tool():
     return TavilySearch(max_results=3)
 
 
+def tool_success(data: Any) -> str:
+    return ToolResult(
+        status="success",
+        data=data,
+    ).model_dump_json(exclude_none=True)
+
+
+def tool_error(error: str | Exception) -> str:
+    return ToolResult(
+        status="error",
+        error=str(error),
+    ).model_dump_json(exclude_none=True)
+
+
 @tool(args_schema=SearchRequest)
-def parallel_search(queries: list[str]) -> list:
+def parallel_search(queries: list[str]) -> str:
     """Search multiple independent queries in parallel. Allowed number of queries: min = 1, max = 10."""
     search_tool = get_search_tool()
 
@@ -43,7 +59,7 @@ def parallel_search(queries: list[str]) -> list:
             return {"query": query, "error": str(e)}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-        return list(executor.map(search, queries))
+        return tool_success(list(executor.map(search, queries)))
 
 
 @tool(args_schema=ServiceLogRequest)
@@ -54,7 +70,7 @@ def get_service_logs(
     search: str = None,
     serviceNameIn=None,
     levelIn=None,
-) -> list[ServiceLog]:
+) -> str:
     """Читає, парсить та фільтрує системні логи. На вхід приймає відносний шлях"""
     try:
         file_path = Path(path)
@@ -63,7 +79,7 @@ def get_service_logs(
             file_path = Path(Config.PLAYGROUND_PATH) / file_path
 
         if not file_path.is_file():
-            return f"Error: файл не знайдено: {file_path}"
+            return tool_error(f"Error: файл не знайдено: {file_path}")
 
         # Нормалізація дат до UTC
         def normalize(dt: datetime) -> datetime:
@@ -102,10 +118,10 @@ def get_service_logs(
 
             logs.append(log)
 
-        return logs
+        return tool_success(logs)
 
     except Exception as e:
-        return f"Помилка: {type(e).__name__}: {e}"
+        return tool_error(f"Помилка: {type(e).__name__}: {e}")
 
 
 @tool(args_schema=GenerateReportRequest)
@@ -116,22 +132,22 @@ def generate_incident_report(path: str, content: str) -> str:
         file = (base / path).resolve()
 
         if not file.is_relative_to(base):
-            return f"Помилка: недозволений шлях {path}"
+            return tool_error(f"Помилка: недозволений шлях {path}")
 
         if file.exists():
-            return "Помилка: файл уже існує"
+            return tool_error("Помилка: файл уже існує")
 
         if file.suffix.lower() != ".txt":
-            return "Помилка: формат не підтримується"
+            return tool_error("Помилка: формат не підтримується")
 
         file.parent.mkdir(parents=True, exist_ok=True)
 
         file.write_text(content, encoding="utf-8")
 
-        return f"Файл створено: {file}"
+        return tool_success(f"Файл створено: {file}")
 
     except Exception as e:
-        return f"Помилка: {type(e).__name__}: {e}"
+        return tool_error(f"Помилка: {type(e).__name__}: {e}")
 
 
 @tool(args_schema=FileTreeRequest)
@@ -142,22 +158,25 @@ def get_file_tree(path: str = None, prefix: str = "") -> str:
     target_path = (base_path / (path or ".")).resolve()
 
     if not target_path.is_relative_to(base_path):
-        return "Error: доступ за межами робочої директорії заборонено"
+        return tool_error("Error: доступ за межами робочої директорії заборонено")
 
     if not target_path.is_dir():
-        return f"Error: папку не знайдено: {target_path}"
+        return tool_error(f"Error: папку не знайдено: {target_path}")
 
-    return build_file_tree(target_path, prefix)
+    return tool_success(build_file_tree(target_path, prefix))
 
 
 @tool(args_schema=DocumentationSearchRequest)
-def search_knowledge(query: str, k: int = 5) -> list[dict]:
+def search_knowledge(query: str, k: int = 5) -> str:
     """
     Виконує семантичний пошук у внутрішній документації мікросервісів.
     Використовуй для пошуку інформації про архітектуру, конфігурацію, API-контракти, залежності.
     """
-
-    return retrieve_documents(query, k)
+    try:
+        documents = retrieve_documents(query, k)
+        return tool_success(documents)
+    except Exception as e:
+        return tool_error(e)
 
 
 SERVICE_STATUSES = {
@@ -177,21 +196,20 @@ SERVICE_STATUSES = {
 
 
 @tool(args_schema=ServiceStatusRequest)
-def service_status(service_name: str) -> dict:
+def service_status(service_name: str) -> str:
     """Перевіряє стан сервісу."""
 
     status = SERVICE_STATUSES.get(service_name)
 
     if status is None:
-        return {
-            "service": service_name,
-            "error": "Service not found",
-        }
+        return tool_error(f"Service {service_name} not found")
 
-    return {
-        "service": service_name,
-        **status,
-    }
+    return tool_success(
+        {
+            "service": service_name,
+            **status,
+        }
+    )
 
 
 SERVICE_METRICS = {
@@ -217,28 +235,30 @@ def metrics_query(
     service: str,
     metric: str,
     period: int = 30,
-) -> dict:
+) -> str:
     """Отримує метрики сервісу за вказаний період."""
 
     metrics = SERVICE_METRICS.get(service)
 
     if metrics is None:
-        return {
+        return tool_error(f"Service {service} not found")
+
+    values = metrics.get(metric)
+
+    if not values:
+        return tool_error(f"No data for metric {metric}")
+
+    return tool_success(
+        {
             "service": service,
-            "error": "Service not found",
+            "metric": metric,
+            "period_minutes": period,
+            "min": min(values),
+            "max": max(values),
+            "avg": round(sum(values) / len(values), 2),
+            "values": values,
         }
-
-    values = metrics[metric]
-
-    return {
-        "service": service,
-        "metric": metric,
-        "period_minutes": period,
-        "min": min(values),
-        "max": max(values),
-        "avg": round(sum(values) / len(values), 2),
-        "values": values,
-    }
+    )
 
 
 DNS_RECORDS = {
@@ -250,30 +270,34 @@ DNS_RECORDS = {
 
 
 @tool(args_schema=DnsLookupRequest)
-def dns_lookup(domain: str) -> dict:
+def dns_lookup(domain: str) -> str:
     """Перевіряє DNS-розрішення доменного імені."""
 
     addresses = DNS_RECORDS.get(domain, [])
 
-    return {
-        "domain": domain,
-        "status": "NOERROR" if addresses else "NXDOMAIN",
-        "resolved": bool(addresses),
-        "addresses": addresses,
-        "ttl": 300 if addresses else None,
-    }
+    return tool_success(
+        {
+            "domain": domain,
+            "status": "NOERROR" if addresses else "NXDOMAIN",
+            "resolved": bool(addresses),
+            "addresses": addresses,
+            "ttl": 300 if addresses else None,
+        }
+    )
 
 
 @tool(args_schema=ServiceRestartRequest)
-def service_restart(service_name: str, reason: str) -> dict:
+def service_restart(service_name: str, reason: str) -> str:
     """Виконує перезапуску сервісу."""
 
-    return {
-        "service": service_name,
-        "reason": reason,
-        "status": "restarted",
-        "mock": True,
-    }
+    return tool_success(
+        {
+            "service": service_name,
+            "reason": reason,
+            "status": "restarted",
+            "mock": True,
+        }
+    )
 
 
 tools = [
