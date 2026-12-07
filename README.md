@@ -147,12 +147,20 @@ Process finished with exit code 0
 
 ![img.png](demonstrations/session-memory.png)
 
+Логи інших демонстрацій в папці ```demonstration```
+- metrics_test
+- reject_test
+- test_react
+
 
 Run tests:
 
 ```
 python -m pytest tests/model_tests.py -v
 ```
+
+Вивід:
+![img.png](demonstrations/tests_output.png)
 
 Практичне завдання №1
 

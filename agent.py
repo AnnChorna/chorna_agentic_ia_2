@@ -13,6 +13,7 @@ from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.types import interrupt
+from pydantic import ValidationError
 
 from config import Config
 from models import (
@@ -46,12 +47,18 @@ planner_llm = llm.with_structured_output(
     AgentPlan,
     method="json_schema",
     include_raw=True,
+).with_retry(
+    retry_if_exception_type=(ValidationError,),
+    stop_after_attempt=3,
 )
 
 replanner_llm = llm.with_structured_output(
     ReplanDecision,
     method="json_schema",
     include_raw=True,
+).with_retry(
+    retry_if_exception_type=(ValidationError,),
+    stop_after_attempt=3,
 )
 
 
